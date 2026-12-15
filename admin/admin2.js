@@ -183,7 +183,7 @@
   /* ---------- merchants ---------- */
   var MERCHANTS = [];
   var MF = [
-    { n: 'name', l: 'm_name', req: 1 }, { n: 'brand', l: 'm_brand' }, { n: 'stage', l: 'm_stage', type: 'select', opts: STAGES.map(function (s) { return { v: s, t: tr('st_' + s) }; }) },
+    { n: 'name', l: 'm_name', req: 1 }, { n: 'brand', l: 'm_brand' }, { n: 'stage', l: 'm_stage', type: 'select', opts: [] },
     { n: 'commission_rate', l: 'm_rate', type: 'number' }, { n: 'biz_no', l: 'm_bizno' }, { n: 'contact_name', l: 'm_contact' }, { n: 'phone', l: 'phone' }, { n: 'email', l: 'email' },
     { n: 'markets', l: 'm_markets', type: 'multi', opts: ['KR', 'JP', 'US', 'SEA'], full: 1 }, { n: 'categories', l: 'm_cats' },
     { n: 'center', l: 'm_center', type: 'select', opts: [{ v: '', t: '-' }, { v: 'seongsu', t: 'Seongsu' }, { v: 'shibuya', t: 'Shibuya' }, { v: 'both', t: 'Seongsu + Shibuya' }] },

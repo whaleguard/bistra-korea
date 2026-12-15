@@ -185,7 +185,7 @@
   }
   app.innerHTML = '<p class="muted">' + esc(T.loading) + '</p>';
   Promise.all([
-    api('/rest/v1/bistra_mall_products?select=*&order=sort.asc,created_at.desc&limit=300').then(function (r) { return r.ok ? r.json() : []; }),
+    api('/rest/v1/bistra_mall_products?select=*&order=sort.asc,sku.asc&limit=300').then(function (r) { return r.ok ? r.json() : []; }),
     api('/rest/v1/bistra_settings?select=value&key=eq.mall').then(function (r) { return r.ok ? r.json() : []; })
   ]).then(function (res) {
     S.products = res[0] || []; S.mall = (res[1][0] && res[1][0].value) || { open: false };
