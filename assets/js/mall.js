@@ -606,7 +606,7 @@
       [['buy', T.agree_buy, ''], ['priv', T.agree_priv, T.priv_txt], ['3rd', T.agree_3rd, T.third_txt]].map(function (a) { return '<div class="m-ag"><label class="m-chk"><input type="checkbox" class="m-ag" data-ag="' + a[0] + '"> ' + esc(a[1]) + '</label>' + (a[2] ? '<details><summary>' + esc(T.view) + '</summary><p>' + esc(a[2]) + '</p></details>' : '') + '</div>'; }).join('') + '</section>' +
       '</div><aside><div id="m-co-sum"></div><p class="m-err" role="alert"></p><button class="btn btn-pink" type="submit" id="m-pay"></button></aside></form>');
     var form = $('#m-form'), err = $('aside .m-err', form);
-    CO.coupon = null; CO.remote = 0;
+    CO.coupon = null; CO.remote = 0; CO.ks = null;
     function refresh() {
       var t = sums(ls, { discount: CO.coupon ? CO.coupon.discount : 0, remote: CO.remote });
       if (CO.coupon && CO.coupon.kind === 'ship') t.discount = Math.min(t.fee, CO.coupon.discount), t.total = t.sub + t.fee + t.remote - t.discount;
@@ -667,6 +667,7 @@
       if (!pay) { err.textContent = T.pay_off; return; }
       form.dataset.busy = '1'; var btn = $('#m-pay'); btn.disabled = true;
       var items = ls.map(function (l) { return { id: l.p.id, qty: l.qty, option: l.option }; });
+      if (pay === 'ksnet' && CO.ks && CO.ks.key === JSON.stringify(items) + (CO.coupon ? CO.coupon.code : '')) { ksnetPay(CO.ks.o, CO.ks.v); delete form.dataset.busy; btn.disabled = false; return; }
       if (S.user && $('#m-saveaddr') && $('#m-saveaddr').checked) sb.from('bistra_addresses').insert({ name: v.name, phone: v.phone, zip: v.zip, addr1: v.address, addr2: v.address2, is_default: !CO.addrs.length }).then(function () { });
       if (S.user) sb.from('bistra_customers').upsert({ id: S.user.id, name: form.o_name.value.trim(), phone: form.o_phone.value.trim() }).then(function () { });
       rpc('bistra_place_order3', { p_items: items, p_buyer: v, p_pay: pay, p_coupon: CO.coupon ? CO.coupon.code : '', p_lang: LANG }).then(function (o) {
@@ -676,7 +677,7 @@
         try { sessionStorage.setItem('bistra_last_order', JSON.stringify(Object.assign({}, o, { phone: v.orderer_phone }))); sessionStorage.setItem('bistra_lk', JSON.stringify({ no: o.order_no, phone: v.orderer_phone })); } catch (e2) { }
         track('mall/order-' + pay, 'event');
         if (pay === 'bank') { location.hash = '#/done/' + o.order_no; return; }
-        if (pay === 'ksnet') { ksnetPay(o, v); delete form.dataset.busy; btn.disabled = false; return; }
+        if (pay === 'ksnet') { CO.ks = { o: o, v: v, key: JSON.stringify(items) + (CO.coupon ? CO.coupon.code : '') }; ksnetPay(o, v); delete form.dataset.busy; btn.disabled = false; return; }
         return requestToss(o, v).catch(function (e3) { err.textContent = (e3 && e3.message) || T.pay_fail; delete form.dataset.busy; btn.disabled = false; });
       }).catch(function (e2) { err.textContent = errText(e2); delete form.dataset.busy; btn.disabled = false; });
     });
@@ -725,7 +726,7 @@
     document.body.appendChild(form);
     var md = modal(T.pay_ksnet, '<div class="m-ks"><p><b>' + esc(o.order_no) + '</b> · ' + won(o.total) + '</p><p class="m-hint">' + esc(T.ks_p) + '</p>' + (m.ksnet_mode !== 'live' ? '<p class="m-hint">' + esc(T.ks_test_note) + '</p>' : '') + '<button type="button" class="btn btn-pink" id="m-ks-go" disabled>' + esc(T.ks_open) + '</button><a class="btn btn-ghost" href="#/order/' + esc(o.order_no) + '">' + esc(T.detail) + '</a></div>');
     var go = $('#m-ks-go', md.el);
-    load(KS_JS).then(function () { go.disabled = false; }).catch(function () { go.outerHTML = '<p class="m-err">' + esc(T.pay_off) + '</p>'; });
+    load('https://code.jquery.com/jquery-3.7.1.min.js').then(function () { return load(KS_JS); }).then(function () { go.disabled = false; }).catch(function () { go.outerHTML = '<p class="m-err">' + esc(T.pay_off) + '</p>'; });
     go.addEventListener('click', function () { if (typeof window._pay === 'function') { window._pay(document.getElementById('KSPayWeb')); track('mall/ksnet-open', 'event'); } else toast(T.pay_off); });
     $$('a', md.el).forEach(function (a) { a.addEventListener('click', function () { md.close(); }); });
   }
