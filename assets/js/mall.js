@@ -15,6 +15,7 @@
   /* ---------- i18n ---------- */
   var K = {
     ko: {
+      pay_ksnet: '신용카드', test_mode: '테스트 결제', ks_open: '결제창 열기', ks_p: '아래 버튼을 누르면 KSNET 결제창이 열립니다. 팝업이 차단되면 주소창의 팝업 허용을 눌러 주세요.', ks_verify: '결제 결과를 확인 중입니다. 확인되면 결제 완료로 바뀝니다.', ks_test_note: '테스트 모드 — 실제로 청구되지 않습니다.', 
       all: '전체', beauty: '뷰티', living: '리빙', food: '식품', fashion: '패션', tech: '테크', hobby: '취미', etc: '기타',
       sort_rec: '추천순', sort_new: '신상품순', sort_low: '낮은 가격순', sort_high: '높은 가격순', search: '상품 검색', featured: '추천 상품', count: '개 상품', none: '조건에 맞는 상품이 없습니다.',
       cart: '장바구니', login: '로그인', my: '마이페이지', lookup: '비회원 주문조회', logout: '로그아웃',
@@ -59,6 +60,7 @@
       loading: '불러오는 중…', close: '닫기'
     },
     en: {
+      pay_ksnet: 'Credit card', test_mode: 'Test payment', ks_open: 'Open payment window', ks_p: 'Press the button to open the KSNET payment window. If it is blocked, allow pop-ups in the address bar.', ks_verify: 'We are confirming your payment. It will show as paid once confirmed.', ks_test_note: 'Test mode — you will not be charged.', 
       all: 'All', beauty: 'Beauty', living: 'Living', food: 'Food', fashion: 'Fashion', tech: 'Tech', hobby: 'Hobby', etc: 'Other',
       sort_rec: 'Recommended', sort_new: 'Newest', sort_low: 'Price: low', sort_high: 'Price: high', search: 'Search products', featured: 'Featured', count: ' items', none: 'No products match.',
       cart: 'Cart', login: 'Sign in', my: 'My account', lookup: 'Guest order lookup', logout: 'Sign out',
@@ -103,6 +105,7 @@
       loading: 'Loading…', close: 'Close'
     },
     ja: {
+      pay_ksnet: 'クレジットカード', test_mode: 'テスト決済', ks_open: '決済画面を開く', ks_p: 'ボタンを押すとKSNETの決済画面が開きます。ポップアップがブロックされた場合はアドレスバーで許可してください。', ks_verify: '決済結果を確認しています。確認後に支払い完了になります。', ks_test_note: 'テストモード — 実際には請求されません。', 
       all: 'すべて', beauty: 'ビューティー', living: 'リビング', food: 'フード', fashion: 'ファッション', tech: 'テック', hobby: '趣味', etc: 'その他',
       sort_rec: 'おすすめ順', sort_new: '新着順', sort_low: '価格の安い順', sort_high: '価格の高い順', search: '商品検索', featured: 'おすすめ', count: '件', none: '該当する商品がありません。',
       cart: 'カート', login: 'ログイン', my: 'マイページ', lookup: '注文照会（ゲスト）', logout: 'ログアウト',
@@ -148,6 +151,7 @@
     }
   };
   K.zh = Object.assign({}, K.en, {
+    pay_ksnet: '信用卡', test_mode: '测试支付', ks_open: '打开支付窗口', ks_p: '点击按钮打开 KSNET 支付窗口。若被拦截，请在地址栏允许弹出窗口。', ks_verify: '正在确认支付结果，确认后将显示为已付款。', ks_test_note: '测试模式 — 不会实际扣款。',
     all: '全部', beauty: '美妆', living: '家居', food: '食品', fashion: '时尚', tech: '数码', hobby: '兴趣', etc: '其他',
     sort_rec: '推荐', sort_new: '最新', sort_low: '价格从低到高', sort_high: '价格从高到低', search: '搜索商品', featured: '推荐商品', count: '件商品', none: '没有符合条件的商品。',
     cart: '购物车', login: '登录', my: '我的', lookup: '非会员订单查询', logout: '退出',
@@ -577,9 +581,9 @@
     var ls = lines(true);
     if (!ls.length || !S.mall.open) { location.hash = '#/cart'; return; }
     track('mall/checkout');
-    var m = S.mall, useToss = m.pay_toss && m.toss_client_key, useBank = m.pay_bank !== false && m.bank && m.account;
+    var m = S.mall, useKs = m.pay_ksnet && m.ksnet_store_id, useToss = m.pay_toss && m.toss_client_key, useBank = m.pay_bank !== false && m.bank && m.account;
     var fld = function (n, lab, type, req, extra) { return '<label class="m-fld' + (extra && extra.full ? ' full' : '') + '"><span>' + esc(lab) + (req ? ' <span class="req">*</span>' : '') + '</span><input name="' + n + '" type="' + (type || 'text') + '"' + (req ? ' required' : '') + ' maxlength="' + ((extra && extra.max) || 120) + '"' + (extra && extra.ro ? ' readonly' : '') + (extra && extra.ac ? ' autocomplete="' + extra.ac + '"' : '') + '></label>'; };
-    var method = useToss ? 'toss' : 'bank';
+    var method = useKs ? 'ksnet' : useToss ? 'toss' : 'bank';
     frame('<h1 class="m-title">' + esc(T.checkout) + '</h1><form id="m-form" class="m-co" novalidate><div class="m-co-main">' +
       '<section class="m-box"><h2>' + esc(T.orderer) + '</h2><div class="m-form">' + fld('o_name', T.name, 'text', 1, { ac: 'name', max: 60 }) + fld('o_phone', T.phone, 'tel', 1, { ac: 'tel', max: 20 }) + fld('email', T.email, 'email', 0, { full: 1, ac: 'email', max: 160 }) + '</div></section>' +
       '<section class="m-box"><h2>' + esc(T.shipping) + '</h2>' + (S.user ? '<div id="m-book"></div>' : '') +
@@ -591,10 +595,12 @@
       '<section class="m-box"><h2>' + esc(T.items) + ' (' + ls.length + ')</h2>' + ls.map(function (l) { return '<div class="m-mini"><img src="' + esc(img(l.p.image)) + '" alt=""><span>' + esc(pname(l.p)) + (l.option ? '<small>' + esc(l.option) + '</small>' : '') + '<small>' + esc(T.qty) + ' ' + l.qty + '</small></span><b>' + won(l.p.price * l.qty) + '</b></div>'; }).join('') + '</section>' +
       '<section class="m-box"><h2>' + esc(T.coupon) + '</h2><div class="m-zip"><input id="m-cp" maxlength="40" placeholder="' + esc(T.coupon_ph) + '" aria-label="' + esc(T.coupon_ph) + '" autocapitalize="characters"><button type="button" class="btn btn-ghost" id="m-cp-ap">' + esc(T.apply) + '</button></div><p class="m-hint" id="m-cp-msg" aria-live="polite"></p></section>' +
       '<section class="m-box"><h2>' + esc(T.pay) + '</h2><div class="m-paysel">' +
-      (useToss ? '<label class="m-radio"><input type="radio" name="pay" value="toss" checked> ' + esc(T.pay_toss) + '</label>' : '') +
-      (useBank ? '<label class="m-radio"><input type="radio" name="pay" value="bank"' + (useToss ? '' : ' checked') + '> ' + esc(T.pay_bank) + '</label>' : '') + '</div>' +
-      '<div id="m-toss" ' + (useToss ? '' : 'hidden') + '><div id="m-toss-methods"></div><div id="m-toss-agree"></div></div>' +
-      '<div id="m-bank" ' + (useToss ? 'hidden' : '') + '><p class="m-hint">' + esc(m.bank) + ' ' + esc(m.account) + ' (' + esc(m.holder) + ')<br>' + esc(F(T.bank_note, { d: m.bank_expire_days || 3 })) + '</p><div class="m-form">' + fld('depositor', T.depositor, 'text', 0, { max: 60 }) + '</div></div>' +
+      (useKs ? '<label class="m-radio"><input type="radio" name="pay" value="ksnet" checked> ' + esc(T.pay_ksnet) + (m.ksnet_mode !== 'live' ? ' <span class="m-badge pending">' + esc(T.test_mode) + '</span>' : '') + '</label>' : '') +
+      (useToss ? '<label class="m-radio"><input type="radio" name="pay" value="toss"' + (useKs ? '' : ' checked') + '> ' + esc(T.pay_toss) + '</label>' : '') +
+      (useBank ? '<label class="m-radio"><input type="radio" name="pay" value="bank"' + (useKs || useToss ? '' : ' checked') + '> ' + esc(T.pay_bank) + '</label>' : '') + '</div>' +
+      (useKs && m.ksnet_mode !== 'live' ? '<p class="m-hint" id="m-ks-note">' + esc(T.ks_test_note) + '</p>' : '') +
+      '<div id="m-toss" ' + (useToss && !useKs ? '' : 'hidden') + '><div id="m-toss-methods"></div><div id="m-toss-agree"></div></div>' +
+      '<div id="m-bank" ' + (useToss || useKs ? 'hidden' : '') + '><p class="m-hint">' + esc(m.bank) + ' ' + esc(m.account) + ' (' + esc(m.holder) + ')<br>' + esc(F(T.bank_note, { d: m.bank_expire_days || 3 })) + '</p><div class="m-form">' + fld('depositor', T.depositor, 'text', 0, { max: 60 }) + '</div></div>' +
       (!useToss && !useBank ? '<p class="m-err">' + esc(T.pay_off) + '</p>' : '') + '</section>' +
       '<section class="m-box m-agree"><label class="m-chk strong"><input type="checkbox" id="m-ag-all"> ' + esc(T.agree_all) + '</label>' +
       [['buy', T.agree_buy, ''], ['priv', T.agree_priv, T.priv_txt], ['3rd', T.agree_3rd, T.third_txt]].map(function (a) { return '<div class="m-ag"><label class="m-chk"><input type="checkbox" class="m-ag" data-ag="' + a[0] + '"> ' + esc(a[1]) + '</label>' + (a[2] ? '<details><summary>' + esc(T.view) + '</summary><p>' + esc(a[2]) + '</p></details>' : '') + '</div>'; }).join('') + '</section>' +
@@ -606,7 +612,7 @@
       if (CO.coupon && CO.coupon.kind === 'ship') t.discount = Math.min(t.fee, CO.coupon.discount), t.total = t.sub + t.fee + t.remote - t.discount;
       $('#m-co-sum').innerHTML = sumBox(t);
       var pay = (form.querySelector('input[name=pay]:checked') || {}).value || method;
-      $('#m-pay').textContent = F(pay === 'toss' ? T.pay_btn : T.place_btn, { n: won(t.total) });
+      $('#m-pay').textContent = F(pay === 'toss' || pay === 'ksnet' ? T.pay_btn : T.place_btn, { n: won(t.total) });
       if (pay === 'toss' && CO.widgets) CO.widgets.setAmount({ currency: 'KRW', value: t.total });
       return t;
     }
@@ -647,7 +653,7 @@
     agAll.addEventListener('change', function () { ags.forEach(function (a) { a.checked = agAll.checked; }); });
     ags.forEach(function (a) { a.addEventListener('change', function () { agAll.checked = ags.every(function (x) { return x.checked; }); }); });
     // payment method
-    $$('input[name=pay]', form).forEach(function (r) { r.addEventListener('change', function () { $('#m-toss').hidden = r.value !== 'toss' || !r.checked; $('#m-bank').hidden = r.value !== 'bank' || !r.checked; refresh(); }); });
+    $$('input[name=pay]', form).forEach(function (r) { r.addEventListener('change', function () { var v = (form.querySelector('input[name=pay]:checked') || {}).value; $('#m-toss').hidden = v !== 'toss'; $('#m-bank').hidden = v !== 'bank'; var kn = $('#m-ks-note'); if (kn) kn.hidden = v !== 'ksnet'; refresh(); }); });
     refresh();
     if (useToss) mountToss(refresh);
     form.addEventListener('submit', function (e) {
@@ -670,6 +676,7 @@
         try { sessionStorage.setItem('bistra_last_order', JSON.stringify(Object.assign({}, o, { phone: v.orderer_phone }))); sessionStorage.setItem('bistra_lk', JSON.stringify({ no: o.order_no, phone: v.orderer_phone })); } catch (e2) { }
         track('mall/order-' + pay, 'event');
         if (pay === 'bank') { location.hash = '#/done/' + o.order_no; return; }
+        if (pay === 'ksnet') { ksnetPay(o, v); delete form.dataset.busy; btn.disabled = false; return; }
         return requestToss(o, v).catch(function (e3) { err.textContent = (e3 && e3.message) || T.pay_fail; delete form.dataset.busy; btn.disabled = false; });
       }).catch(function (e2) { err.textContent = errText(e2); delete form.dataset.busy; btn.disabled = false; });
     });
@@ -701,6 +708,26 @@
       return CO.payment.requestPayment(req);
     }
     return Promise.reject(new Error(T.pay_off));
+  }
+  /* KSNET KSPayWeb V1.4 — popup; result comes back through the bistra-ksnet function to ksnet-return.html */
+  var KS_JS = 'https://kspay.ksnet.to/store/KSPayWebV1.4/js/kspay_web_ssl.js';
+  window.eparamSet = window.eparamSet || function () { }; window.goResult = window.goResult || function () { }; window.mcancel = window.mcancel || function () { };
+  function ksnetPay(o, v) {
+    var m = S.mall, mallBase = location.origin + location.pathname.replace(/\/[^\/]*$/, '');
+    var reply = B.sb + '/functions/v1/bistra-ksnet?ord=' + encodeURIComponent(o.order_no) + '&ret=' + encodeURIComponent(mallBase);
+    var f = { sndPaymethod: '1000000000', sndStoreid: m.ksnet_store_id, sndOrdernumber: o.order_no, sndGoodname: String(o.order_name || 'BISTRA MALL').slice(0, 40), sndAmount: String(o.total),
+      sndOrdername: (v.orderer || v.name || '').slice(0, 30), sndEmail: v.email || '', sndMobile: digits(v.orderer_phone || v.phone), sndReply: reply, sndEscrow: '0', sndUseCoupon: '0', sndGoodtype: '1', sndShowcard: '1',
+      sndMixxPay: '0', sndCashreceypt: '0', sndServicePeriod: '00000000-00000000', reCommConId: '', reCommType: '', reHash: '' };
+    if (m.ksnet_store_pw) f.sndStorepw = m.ksnet_store_pw;
+    var old = document.getElementById('KSPayWeb'); if (old) old.remove();
+    var form = document.createElement('form'); form.name = 'KSPayWeb'; form.id = 'KSPayWeb'; form.method = 'post'; form.style.display = 'none';
+    Object.keys(f).forEach(function (k) { var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.id = k; i.value = f[k]; form.appendChild(i); });
+    document.body.appendChild(form);
+    var md = modal(T.pay_ksnet, '<div class="m-ks"><p><b>' + esc(o.order_no) + '</b> · ' + won(o.total) + '</p><p class="m-hint">' + esc(T.ks_p) + '</p>' + (m.ksnet_mode !== 'live' ? '<p class="m-hint">' + esc(T.ks_test_note) + '</p>' : '') + '<button type="button" class="btn btn-pink" id="m-ks-go" disabled>' + esc(T.ks_open) + '</button><a class="btn btn-ghost" href="#/order/' + esc(o.order_no) + '">' + esc(T.detail) + '</a></div>');
+    var go = $('#m-ks-go', md.el);
+    load(KS_JS).then(function () { go.disabled = false; }).catch(function () { go.outerHTML = '<p class="m-err">' + esc(T.pay_off) + '</p>'; });
+    go.addEventListener('click', function () { if (typeof window._pay === 'function') { window._pay(document.getElementById('KSPayWeb')); track('mall/ksnet-open', 'event'); } else toast(T.pay_off); });
+    $$('a', md.el).forEach(function (a) { a.addEventListener('click', function () { md.close(); }); });
   }
   function handlePayReturn() {
     var q = new URLSearchParams(location.search), st = q.get('pay');
@@ -765,6 +792,7 @@
     rpc('bistra_order_detail', { p_no: no, p_phone: ph }).then(function (d) {
       if (!d) { location.hash = S.user ? '#/my' : '#/lookup'; return; }
       var payfail = ''; try { payfail = sessionStorage.getItem('bistra_payfail') || ''; sessionStorage.removeItem('bistra_payfail'); } catch (e) { }
+      var ksq = new URLSearchParams(location.search).get('ksnet'); if (ksq && ksq !== 'ok') payfail = ksq === 'verify' ? T.ks_verify : (payfail || ' '); if (ksq) { var u0 = new URL(location.href); u0.searchParams.delete('ksnet'); history.replaceState(null, '', u0.pathname + u0.search + location.hash); }
       var openClaim = function (id) { return d.claims.some(function (c) { return ['requested', 'approved', 'collecting', 'collected'].indexOf(c.status) >= 0 && c.items.some(function (x) { return x.id === id; }); }); };
       var canCancel = d.items.some(function (i) { return ['ordered', 'preparing'].indexOf(i.status) >= 0 && !openClaim(i.id); }) && d.status !== 'cancelled';
       var canReturn = d.items.some(function (i) { return ['shipped', 'delivered'].indexOf(i.status) >= 0 && !openClaim(i.id); });
@@ -787,7 +815,7 @@
         '<div class="m-actions">' + (canCancel ? '<a class="btn btn-ghost" href="#/claim/' + esc(d.order_no) + '/cancel">' + esc(T.cancel) + '</a>' : '') +
         (canReturn ? '<a class="btn btn-ghost" href="#/claim/' + esc(d.order_no) + '/return">' + esc(T.ret) + '</a><a class="btn btn-ghost" href="#/claim/' + esc(d.order_no) + '/exchange">' + esc(T.exch) + '</a>' : '') +
         (canConfirm ? '<button type="button" class="btn btn-dark" data-confirm="">' + esc(T.confirm) + '</button>' : '') +
-        (d.status === 'pending' && d.pay_method === 'toss' && d.pay_status === 'ready' ? '<button type="button" class="btn btn-pink" id="m-repay">' + esc(T.retry) + '</button>' : '') + '</div></section>' +
+        (d.status === 'pending' && (d.pay_method === 'toss' || d.pay_method === 'ksnet') && d.pay_status === 'ready' ? '<button type="button" class="btn btn-pink" id="m-repay">' + esc(T.retry) + '</button>' : '') + '</div></section>' +
         (d.claims.length ? '<section class="m-box"><h2>' + esc(T.claims) + '</h2>' + d.claims.map(function (c) {
           return '<div class="m-claim"><div class="h"><b>' + esc(T.ck[c.kind]) + ' · ' + esc(c.claim_no) + '</b><span class="m-badge ' + c.status + '">' + esc(T.cst[c.status] || c.status) + '</span></div>' +
             '<p class="muted small">' + esc(dt(c.created_at)) + ' · ' + esc(T.reasons[c.reason_code] || c.reason_code) + (c.reason ? ' — ' + esc(c.reason) : '') + '</p>' +
@@ -796,14 +824,15 @@
             (c.pickup_tracking ? '<p class="small">' + trackLink(c.pickup_courier, c.pickup_tracking) + '</p>' : '') + (c.status === 'rejected' && c.reject_reason ? '<p class="small m-warn">' + esc(T.reject) + ': ' + esc(c.reject_reason) + '</p>' : '') +
             (c.status === 'requested' ? '<button type="button" class="m-linkbtn" data-withdraw="' + esc(c.claim_no) + '">' + esc(T.withdraw) + '</button>' : '') + '</div>';
         }).join('') + '</section>' : '') +
-        '<div class="m-cols"><section class="m-box"><h2>' + esc(T.payinfo) + '</h2><dl class="m-kv"><dt>' + esc(T.method) + '</dt><dd>' + esc(d.pay_method === 'bank' ? T.pay_bank : (pd.method || 'Toss')) + (pd.card && pd.card.number ? ' ' + esc(pd.card.number) : '') + ' · ' + esc(T.pst[d.pay_status] || d.pay_status) + '</dd>' +
+        '<div class="m-cols"><section class="m-box"><h2>' + esc(T.payinfo) + '</h2><dl class="m-kv"><dt>' + esc(T.method) + '</dt><dd>' + esc(d.pay_method === 'bank' ? T.pay_bank : (pd.method || (d.pay_method === 'ksnet' ? T.pay_ksnet : 'Toss'))) + (pd.test ? ' (' + esc(T.test_mode) + ')' : '') + (pd.card && pd.card.number ? ' ' + esc(pd.card.number) : '') + ' · ' + esc(T.pst[d.pay_status] || d.pay_status) + '</dd>' +
         (pd.receipt ? '<dt>' + esc(T.receipt) + '</dt><dd><a class="link-arrow" href="' + esc(pd.receipt) + '" target="_blank" rel="noopener">' + esc(T.receipt) + '</a></dd>' : '') + '</dl>' +
         sumBox({ sub: d.subtotal, fee: d.ship_fee, remote: d.remote_fee, discount: d.discount, total: d.total }, true) + (d.refunded ? '<p class="small"><b>' + esc(T.refund_done) + ' ' + won(d.refunded) + '</b></p>' : '') + '</section>' +
         '<section class="m-box"><h2>' + esc(T.shipto) + '</h2><dl class="m-kv"><dt>' + esc(T.recipient) + '</dt><dd>' + esc(d.buyer.name) + ' · ' + esc(fmtPhone(d.buyer.phone)) + '</dd><dt>' + esc(T.addr) + '</dt><dd>(' + esc(d.ship.zip) + ') ' + esc(d.ship.address) + ' ' + esc(d.ship.address2) + '</dd>' +
         (d.ship.memo ? '<dt>' + esc(T.memo) + '</dt><dd>' + esc(d.ship.memo) + '</dd>' : '') + '</dl></section></div>');
       $$('[data-confirm]').forEach(function (b) { b.addEventListener('click', function () { if (!confirm(T.confirm_q)) return; rpc('bistra_confirm_purchase', { p_no: no, p_phone: ph, p_item: b.dataset.confirm || null }).then(function () { toast(T.confirmed_ok); orderView(no); }).catch(function (e) { toast(errText(e)); }); }); });
       $$('[data-withdraw]').forEach(function (b) { b.addEventListener('click', function () { rpc('bistra_claim_withdraw', { p_no: no, p_phone: ph, p_claim: b.dataset.withdraw }).then(function () { orderView(no); }).catch(function (e) { toast(errText(e)); }); }); });
-      var rp = $('#m-repay'); if (rp) rp.addEventListener('click', function () {
+      var rp = $('#m-repay'); if (rp && d.pay_method === 'ksnet') rp.addEventListener('click', function () { ksnetPay({ order_no: d.order_no, order_name: d.order_name, total: d.total }, { name: d.buyer.name, phone: d.buyer.phone, email: d.buyer.email }); });
+      else if (rp) rp.addEventListener('click', function () {
         rp.disabled = true;
         var prep = function () { mountToss(function () { return { total: d.total }; }); return new Promise(function (ok) { setTimeout(ok, 1200); }); };
         $('section.m-box').insertAdjacentHTML('beforeend', '<div id="m-toss"><div id="m-toss-methods"></div><div id="m-toss-agree"></div></div>');
