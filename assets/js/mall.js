@@ -716,10 +716,10 @@
   function ksnetPay(o, v) {
     var m = S.mall, mallBase = location.origin + location.pathname.replace(/\/[^\/]*$/, '');
     var reply = B.sb + '/functions/v1/bistra-ksnet?ord=' + encodeURIComponent(o.order_no) + '&ret=' + encodeURIComponent(mallBase);
-    var f = { sndPaymethod: '1000000000', sndStoreid: m.ksnet_store_id, sndOrdernumber: o.order_no, sndGoodname: String(o.order_name || 'BISTRA MALL').slice(0, 40), sndAmount: String(o.total),
-      sndOrdername: (v.orderer || v.name || '').slice(0, 30), sndEmail: v.email || '', sndMobile: digits(v.orderer_phone || v.phone), sndReply: reply, sndEscrow: '0', sndUseCoupon: '0', sndGoodtype: '1', sndShowcard: '1',
-      sndMixxPay: '0', sndCashreceypt: '0', sndServicePeriod: '00000000-00000000', reCommConId: '', reCommType: '', reHash: '' };
-    if (m.ksnet_store_pw) f.sndStorepw = m.ksnet_store_pw;
+    // field set mirrors the working KSPayWeb V1.4 integration (mirrorphoto.kr)
+    var f = { sndStoreid: m.ksnet_store_id, sndReply: reply, sndNotiUrl: reply, sndOrdernumber: o.order_no, sndGoodname: 'BISTRA MALL ' + o.order_no, sndAmount: String(o.total),
+      sndOrdername: /^[\x20-\x7e]+$/.test(v.orderer || v.name || '') ? (v.orderer || v.name) : 'BISTRA CUSTOMER', sndEmail: v.email || '', sndMobile: digits(v.orderer_phone || v.phone), sndPaymethod: '1000000000', sndGoodType: '1',
+      sndCurrencytype: 'WON', sndShowcard: 'C', sndCharset: 'UTF-8', reCommConId: '', reCommType: '', reHash: '' };
     var old = document.getElementById('KSPayWeb'); if (old) old.remove();
     var form = document.createElement('form'); form.name = 'KSPayWeb'; form.id = 'KSPayWeb'; form.method = 'post'; form.style.display = 'none';
     Object.keys(f).forEach(function (k) { var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.id = k; i.value = f[k]; form.appendChild(i); });
