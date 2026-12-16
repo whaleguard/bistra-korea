@@ -3,11 +3,11 @@
   {
    "id": "seoul",
    "name": {
-    "ko": "성수 TikTok Shop 센터",
-    "en": "Seongsu TikTok Shop Center",
-    "zh": "圣水 TikTok Shop 中心",
-    "ja": "聖水 TikTok Shop センター",
-    "vi": "Seongsu TikTok Shop Center"
+    "ko": "TikTok Shop KOREA · 성수",
+    "en": "TikTok Shop KOREA · Seongsu",
+    "zh": "TikTok Shop KOREA · 圣水",
+    "ja": "TikTok Shop KOREA · 聖水",
+    "vi": "TikTok Shop KOREA · Seongsu"
    },
    "concept": "성수동의 산업시설을 프리미엄 리테일 공간으로 재해석한 3층 쇼룸. 노출 콘크리트와 브러시드 스테인리스, 투명 유리, 블랙 메탈을 중심으로 구성하고 TikTok 레드와 시안을 제한적인 네온 및 디지털 사인에 적용한다. 1층에서는 실제 라이브 방송을 쇼윈도처럼 관람하고, 2층에서는 방송 상품을 체험하고 구매하며, 3층에서는 크리에이터의 콘텐츠 제작 현장을 관람한다. 모든 상품의 브랜드, 가격, 판매량, 평점은 가상 쇼룸 구현을 위한 예시 데이터이며 실제 판매 실적이 아니다. 각 층의 후면 좌측 계단 및 엘리베이터 위치는 동일하게 유지하고 주요 집기는 최소 1.6m 통로를 확보하도록 배치한다.",
    "palette": {
@@ -2285,11 +2285,11 @@
   {
    "id": "tokyo",
    "name": {
-    "ko": "시부야 TikTok Shop 센터 (GVS)",
-    "en": "Shibuya TikTok Shop Center (GVS)",
-    "zh": "涩谷 TikTok Shop 中心 (GVS)",
-    "ja": "渋谷 TikTok Shop センター (GVS)",
-    "vi": "Shibuya TikTok Shop Center (GVS)"
+    "ko": "TikTok Shop JAPAN · 시부야 (GVS)",
+    "en": "TikTok Shop JAPAN · Shibuya (GVS)",
+    "zh": "TikTok Shop JAPAN · 涩谷 (GVS)",
+    "ja": "TikTok Shop JAPAN · 渋谷 (GVS)",
+    "vi": "TikTok Shop JAPAN · Shibuya (GVS)"
    },
    "concept": "하라주쿠와 시부야의 감도 높은 뷰티 편집숍을 결합한 3층 쇼룸. 밝은 오크와 백색 미장, 반투명 유리, 정교한 알루미늄 선반을 사용한다. 서울점보다 밝고 정돈된 공간이며 일본식 상품 분류, 랭킹 진열, 소형 제품의 반복 배열, 선물 패키징에 집중한다. 모든 랭킹과 판매 데이터는 가상 쇼룸용 예시다. 실제 건축 설계 및 시공 도면이 아니므로 계단의 구조와 방재 설계는 별도 검토가 필요하다.",
    "palette": {

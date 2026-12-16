@@ -31,7 +31,7 @@ const S = {
   added: ['장바구니에 담았습니다.', 'Added to cart.', '已加入购物车。', 'カートに追加しました。', 'Đã thêm vào giỏ.'],
   pick_option: ['옵션을 선택해 주세요.', 'Please select an option.', '请选择规格。', 'オプションを選択してください。', 'Vui lòng chọn tùy chọn.'],
   not_listed: ['진열 예시 상품입니다. BISTRA MALL 입점 후 구매할 수 있습니다.', 'Display sample — available once it is listed in the BISTRA MALL.', '该商品尚未上架线上商城。', 'この商品はまだオンラインモールに登録されていません。', 'Sản phẩm này chưa có trên cửa hàng online.'],
-  preview: ['성수·시부야 TikTok Shop 센터 미리보기입니다. 매장 연출과 진열 제품은 예시이며, BISTRA MALL 등록 상품은 바로 구매할 수 있습니다.', 'Preview of the Seongsu and Shibuya TikTok Shop centers. Interiors and displays are illustrative; items listed in the BISTRA MALL can be bought right away.', '开业前预览。门店画面与商品为示例。', 'オープン前のプレビューです。店舗・商品は例です。', 'Bản xem trước. Hình ảnh và sản phẩm chỉ là ví dụ.'],
+  preview: ['TikTok Shop KOREA(성수)·JAPAN(시부야) 미리보기입니다. 매장 연출과 진열 제품은 예시이며, BISTRA MALL 등록 상품은 바로 구매할 수 있습니다.', 'Preview of TikTok Shop KOREA (Seongsu) and TikTok Shop JAPAN (Shibuya). Interiors and displays are illustrative; items listed in the BISTRA MALL can be bought right away.', '开业前预览。门店画面与商品为示例。', 'オープン前のプレビューです。店舗・商品は例です。', 'Bản xem trước. Hình ảnh và sản phẩm chỉ là ví dụ.'],
   store: ['매장', 'Store', '门店', '店舗', 'Cửa hàng'],
 };
 const L = ['ko', 'en', 'zh', 'ja', 'vi'];
