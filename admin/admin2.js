@@ -161,6 +161,8 @@
 
   /* ---------- generic list + form helper ---------- */
   function fieldHtml(f, val) {
+    if (f.type === 'list') { val = (val || []).join(', '); f = Object.assign({}, f, { type: 'text' }); }
+    if (f.type === 'datetime') { val = val ? new Date(new Date(val).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''; f = Object.assign({}, f, { type: 'datetime-local' }); }
     var v = val == null ? '' : val, req = f.req ? ' required' : '', ro = canEdit() ? '' : ' disabled';
     if (f.type === 'select') return '<label' + (f.full ? ' class="full"' : '') + '>' + tr(f.l) + '<select name="' + f.n + '"' + ro + '>' + f.opts.map(function (o) { var ov = o.v != null ? o.v : o, ol = o.t != null ? o.t : o; return '<option value="' + esc(ov) + '"' + (String(ov) === String(v) ? ' selected' : '') + '>' + esc(ol) + '</option>'; }).join('') + '</select></label>';
     if (f.type === 'textarea') return '<label class="full">' + tr(f.l) + '<textarea name="' + f.n + '" rows="' + (f.rows || 3) + '"' + ro + '>' + esc(v) + '</textarea></label>';
@@ -175,6 +177,8 @@
       else if (f.type === 'multi') o[f.n] = $$('input[name="' + f.n + '"]:checked', form).map(function (i) { return i.value; });
       else if (f.type === 'number') o[f.n] = form.elements[f.n].value === '' ? 0 : Number(form.elements[f.n].value);
       else if (f.type === 'date') o[f.n] = form.elements[f.n].value || null;
+      else if (f.type === 'datetime') o[f.n] = form.elements[f.n].value ? new Date(form.elements[f.n].value).toISOString() : null;
+      else if (f.type === 'list') o[f.n] = form.elements[f.n].value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
       else o[f.n] = form.elements[f.n].value.trim();
     });
     return o;
@@ -240,7 +244,7 @@
       { n: 'sku', l: 'pr_sku' }, { n: 'brand', l: 'm_brand' }, { n: 'category', l: 'pr_cat', type: 'select', opts: CATS },
       { n: 'price', l: 'pr_price', type: 'number' }, { n: 'list_price', l: 'pr_list', type: 'number' }, { n: 'cost', l: 'pr_cost', type: 'number' }, { n: 'stock', l: 'pr_stock', type: 'number' },
       { n: 'sort', l: 'pr_sort', type: 'number' }, { n: 'featured', l: 'pr_feat', type: 'check' }, { n: 'markets', l: 'm_markets', type: 'multi', opts: ['KR', 'JP', 'US', 'SEA'], full: 1 },
-      { n: 'options', l: 'pr_opts', full: 1 }, { n: 'image', l: 'pr_img', full: 1 },
+      { n: 'options', l: 'pr_opts', full: 1 }, { n: 'image', l: 'pr_img', full: 1 }, { n: 'images', l: 'pr_images', type: 'list', full: 1 }, { n: 'video', l: 'pr_video', full: 1 },
       { n: 'summary', l: 'pr_sum', full: 1 }, { n: 'summary_ja', l: 'pr_sum_ja', full: 1 }, { n: 'detail', l: 'pr_detail', type: 'textarea', rows: 4 }, { n: 'detail_ja', l: 'pr_detail_ja', type: 'textarea', rows: 4 }
     ];
     var mid = v.dataset.mid || '';
@@ -377,6 +381,7 @@
     };
   }
 
+  window.BA.h = { fieldHtml: fieldHtml, readForm: readForm, csv: csv, err: err, won: won, num: num, today: today, canEdit: canEdit, role: role, imgUrl: imgUrl, SITE_ROOT: SITE_ROOT, fetchMerchants: fetchMerchants, merchants: function () { return MERCHANTS; } };
   window.BA.tabs = { dash: loadDash, seo: loadSeo, pseo: loadPseo, merchants: loadMerchants, products: loadProducts, orders: loadOrders, settle: loadSettle, mallset: loadMallset };
   window.BA.init = function (core) {
     C = core; sb = C.sb; tr = C.tr; esc = C.esc; $ = C.$; $$ = C.$$; fmt = C.fmt; msg = C.msg;
