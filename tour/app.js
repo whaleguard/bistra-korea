@@ -471,7 +471,7 @@ $('#ppWrap').addEventListener('click', e => {
     if (!p.db) { $('#ppmsg').textContent = t('not_listed'); return; }
     const opt = sels.map(s => s.value).join(' / ');
     addToCart(p.db, +$('#ppq').textContent, opt);
-    if (buy) { const c = loadRaw(); c.forEach(l => { l.sel = l.id === p.db && l.option === opt; }); saveRaw(c); location.href = MALL + '#/checkout'; return; }
+    if (buy) { const c = loadRaw(); c.forEach(l => { l.sel = l.id === p.db && l.option === opt; }); saveRaw(c); location.href = mallLink('#/checkout'); return; }
     $('#ppmsg').textContent = t('added'); renderCart(); bump();
   }
 });
@@ -482,7 +482,8 @@ const loadRaw = () => { try { const a = JSON.parse(localStorage.getItem(CK) || '
 const saveRaw = a => { try { localStorage.setItem(CK, JSON.stringify(a.slice(0, 50))); } catch (e) { } };
 const loadCart = () => loadRaw().filter(x => x && x.id && x.qty > 0);
 function addToCart(id, qty, opt) { const a = loadRaw(); const ex = a.find(x => x.id === id && (x.option || '') === opt); if (ex) { ex.qty = Math.min(99, ex.qty + qty); ex.sel = true; } else a.push({ id, option: opt, qty: Math.min(99, qty), sel: true }); saveRaw(a); }
-function renderCart() { const n = loadCart().reduce((s, x) => s + x.qty, 0); $('#cartN').textContent = n; $('#cartN').hidden = !n; }
+const mallLink = h => { let c = ''; try { c = btoa(unescape(encodeURIComponent(JSON.stringify(loadCart())))); } catch (e) { } return MALL + (c ? '&cart=' + encodeURIComponent(c) : '') + (h || ''); };
+function renderCart() { const cb = $('#cartBtn'); if (cb) cb.href = mallLink('#/cart'); document.querySelectorAll('.hud-mall').forEach(a => a.href = mallLink('#/')); const n = loadCart().reduce((s, x) => s + x.qty, 0); $('#cartN').textContent = n; $('#cartN').hidden = !n; }
 function bump() { const c = $('#cartBtn'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
 addEventListener('storage', e => { if (e.key === CK) renderCart(); });
 

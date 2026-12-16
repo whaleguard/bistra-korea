@@ -950,6 +950,19 @@
       var was = !!S.user; S.user = session ? session.user : null;
       if (ev === 'SIGNED_IN' && !was) { mergeServerCart(); route(); }
     });
+    var qc = new URLSearchParams(location.search).get('cart');
+    if (qc) {
+      try {
+        var inc = JSON.parse(decodeURIComponent(escape(atob(qc)))), cur = cart();
+        (Array.isArray(inc) ? inc : []).slice(0, 50).forEach(function (l) {
+          if (!l || !l.id || !(l.qty > 0)) return;
+          var ex = cur.filter(function (x) { return x.id === l.id && (x.option || '') === (l.option || ''); })[0];
+          if (ex) { ex.qty = Math.max(ex.qty, Math.min(99, +l.qty)); ex.sel = l.sel !== false; } else cur.push({ id: String(l.id), option: String(l.option || '').slice(0, 80), qty: Math.min(99, +l.qty), sel: l.sel !== false });
+        });
+        saveCart(cur);
+      } catch (e) { }
+      var u = new URL(location.href); u.searchParams.delete('cart'); history.replaceState(null, '', u.pathname + u.search + location.hash);
+    }
     if (S.user) mergeServerCart();
     window.addEventListener('hashchange', route);
     if (!handlePayReturn()) route();
