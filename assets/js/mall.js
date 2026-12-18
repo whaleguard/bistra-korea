@@ -1,4 +1,4 @@
-/* BISTRA MALL v3 — catalog, cart, members, checkout (Toss Payments + bank transfer), orders, delivery tracking,
+/* TikTok Shop v3 — catalog, cart, members, checkout (Toss Payments + bank transfer), orders, delivery tracking,
    cancel / return / exchange, purchase confirmation. Data: Supabase (RLS + security-definer RPCs). */
 (function () {
   'use strict';
@@ -304,7 +304,7 @@
   function icsHref(l) {
     var f = function (d) { return new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
     var end = l.ends_at || new Date(new Date(l.starts_at).getTime() + 3600e3).toISOString();
-    var body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BISTRA MALL//LIVE//KO', 'BEGIN:VEVENT', 'UID:' + l.id + '@bistra', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(l.starts_at), 'DTEND:' + f(end),
+    var body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TikTok Shop//LIVE//KO', 'BEGIN:VEVENT', 'UID:' + l.id + '@bistra', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(l.starts_at), 'DTEND:' + f(end),
       'SUMMARY:' + ltitle(l).replace(/[,;]/g, ' '), 'URL:' + PAGE + '#/live/' + l.id, 'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', 'DESCRIPTION:BISTRA LIVE', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(body);
   }
@@ -337,16 +337,22 @@
     var brands = []; S.products.forEach(function (p) { if (p.brand && brands.indexOf(p.brand) < 0) brands.push(p.brand); });
     var catLinks = CATS.map(function (c) { return '<a href="#/c/' + c + '">' + esc(T[c]) + '</a>'; }).join('');
     app.innerHTML = '<header class="mh"><div class="mh-in"><button type="button" class="mh-ico mh-burger" aria-label="' + esc(T.menu) + '" aria-controls="m-drawer" aria-expanded="false"><span></span><span></span><span></span></button>' +
-      '<a class="mh-logo" href="#/">BISTRA <b>MALL</b></a>' +
+      '<a class="mh-logo" href="#/">TikTok <b>Shop</b></a>' +
       '<nav class="mh-nav" aria-label="Mall"><div class="mh-dd"><button type="button" class="mh-ddb" aria-expanded="false">☰ ' + esc(T.nav_cat) + '</button><div class="mh-ddm">' + catLinks + '</div></div>' +
       '<a href="#/live">' + esc(T.nav_live) + (currentLive() ? ' <i class="dot"></i>' : '') + '</a><a href="' + TOUR + '">3D</a><a href="#/new">' + esc(T.nav_new) + '</a><a href="#/sale">' + esc(T.nav_sale) + '</a><a href="#/brands">' + esc(T.nav_brand) + '</a></nav>' +
       '<form class="mh-search" role="search"><input type="search" name="q" placeholder="' + esc(T.search) + '" aria-label="' + esc(T.search) + '"><button type="submit" aria-label="' + esc(T.search) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
       '<div class="mh-acts"><button type="button" class="mh-ico mh-sbtn" aria-label="' + esc(T.search) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="mh-txt" id="mh-acct" href="#/login">' + esc(T.login) + '</a><a class="mh-ico mh-cart" href="#/cart" aria-label="' + esc(T.cart) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg><b data-cart-n hidden>0</b></a></div></div></header>' +
-      '<div class="m-drawer" id="m-drawer" hidden><div class="m-drawer-in"><div class="m-drawer-h"><b class="mh-logo">BISTRA <b>MALL</b></b><button type="button" class="m-x" aria-label="' + esc(T.close) + '">×</button></div>' +
+      '<div class="m-drawer" id="m-drawer" hidden><div class="m-drawer-in"><div class="m-drawer-h"><b class="mh-logo">TikTok <b>Shop</b></b><button type="button" class="m-x" aria-label="' + esc(T.close) + '">×</button></div>' +
       '<nav><a href="#/">' + esc(T.home) + '</a><a href="#/live">' + esc(T.nav_live) + '</a><a href="' + TOUR + '">3D</a><a href="#/new">' + esc(T.nav_new) + '</a><a href="#/sale">' + esc(T.nav_sale) + '</a><a href="#/brands">' + esc(T.nav_brand) + '</a></nav><h3>' + esc(T.nav_cat) + '</h3><nav class="cats">' + catLinks + '</nav>' +
       '<nav class="sub"><a href="#/my" data-acct>' + esc(T.my) + '</a><a href="#/lookup">' + esc(T.lookup) + '</a><a href="#/policy">' + esc(T.policy) + '</a><a href="' + esc(SITE) + '">' + esc(T.site) + ' ↗</a></nav></div></div>' +
       '<main id="mv" class="mv" tabindex="-1"></main>' +
-      '<footer class="mf"><div class="mf-in"><div class="mf-brand"><b class="mh-logo">BISTRA <b>MALL</b></b><p>' + esc(T.mall_sub) + '</p></div><div class="mf-body"><nav><a href="' + esc(siteUrl('about')) + '">' + esc(T.site) + '</a><a href="' + esc(siteUrl('terms')) + '">' + esc(T.terms) + '</a><a href="' + esc(siteUrl('privacy')) + '"><b>' + esc(T.privacy) + '</b></a><a href="#/policy">' + esc(T.policy) + '</a><a href="' + esc(siteUrl('contact')) + '?type=brand">' + esc(T.partner) + '</a></nav><div id="mf-biz"></div></div>' +
+      '<footer class="mf"><div class="mf-in"><div class="mf-brand"><b class="mh-logo">TikTok <b>Shop</b></b><p>' + esc(T.mall_sub) + '</p></div>' +
+      '<div class="mf-body"><div class="mf-cols">' +
+      '<nav><h3>' + esc(T.f_cs) + '</h3><a href="#/policy">' + esc(T.policy) + '</a><a href="#/lookup">' + esc(T.lookup) + '</a><a href="#/my" data-acct>' + esc(T.my) + '</a><a href="' + esc(contactUrl()) + '">' + esc(T.cs) + '</a></nav>' +
+      '<nav><h3>' + esc(T.f_shop) + '</h3><a href="#/c/all">' + esc(T.nav_cat) + '</a><a href="#/live">' + esc(T.nav_live) + '</a><a href="' + TOUR + '">' + esc(T.hx_3d) + '</a><a href="#/new">' + esc(T.nav_new) + '</a><a href="#/sale">' + esc(T.nav_sale) + '</a><a href="#/brands">' + esc(T.nav_brand) + '</a></nav>' +
+      '<nav><h3>' + esc(T.f_seller) + '</h3><a href="' + esc(siteUrl('shop/onboarding')) + '">' + esc(T.f_seller_join) + '</a><a href="' + esc(siteUrl('contact')) + '?type=brand">' + esc(T.f_seller_ask) + '</a></nav>' +
+      '<nav><h3>' + esc(T.f_co) + '</h3><a href="' + esc(siteUrl('about')) + '">' + esc(T.f_about) + '</a><a href="' + esc(siteUrl('terms')) + '">' + esc(T.terms) + '</a><a href="' + esc(siteUrl('privacy')) + '"><b>' + esc(T.privacy) + '</b></a><a href="' + esc(SITE) + '">' + esc(T.site) + ' ↗</a></nav>' +
+      '</div><div id="mf-biz"></div></div>' +
       '<label class="mf-lang"><span class="sr-only">Language</span><select id="mf-lang">' + [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '中文']].map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === LANG ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select></label></div></footer>';
     var dr = $('#m-drawer'), bg = $('.mh-burger');
     var setDr = function (o) { dr.hidden = !o; bg.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; };
@@ -395,7 +401,7 @@
     if (!l) return '';
     var ps = liveProducts(l).slice(0, 3), on = l.status === 'live';
     return '<section class="m-hero"><a class="m-hero-v" href="#/live/' + l.id + '">' + player(l) + '<span class="m-live-b ' + (on ? '' : 'soon') + '">' + (on ? '● LIVE' : esc(liveWhen(l))) + '</span>' + (l.is_sample ? '<span class="m-sample">' + esc(T.sample_live) + '</span>' : '') + '</a>' +
-      '<div class="m-hero-p"><p class="k">BISTRA MALL <em>' + esc(on ? T.live_now : T.upcoming) + '</em></p><h2>' + esc(ltitle(l)) + '</h2><p class="s">' + esc(l.benefit || l.summary) + '</p>' +
+      '<div class="m-hero-p"><p class="k">TikTok Shop <em>' + esc(on ? T.live_now : T.upcoming) + '</em></p><h2>' + esc(ltitle(l)) + '</h2><p class="s">' + esc(l.benefit || l.summary) + '</p>' +
       '<div class="m-lps">' + ps.map(function (p) { return minicard(p, 'buy'); }).join('') + '</div><a class="m-hero-go" href="#/live/' + l.id + '">' + esc(T.go_live) + ' →</a></div></section>';
   }
   function shortsRail() {
@@ -412,12 +418,251 @@
     return '<section class="m-sec"><div class="m-sec-h"><h2>' + esc(T.sched_h) + '</h2><p>' + esc(T.sched_p) + '</p><a href="#/live">' + esc(T.sched_all) + ' ›</a></div>' +
       (up.length ? '<div class="m-sched">' + up.map(function (l, i) { return '<div class="m-sc' + (i ? '' : ' hl') + '"><a href="#/live/' + l.id + '" class="ph"><img src="' + esc(thumb(l.thumbnail)) + '" alt="" loading="lazy"><span class="when">' + esc(liveWhen(l)) + '</span></a><div><a href="#/live/' + l.id + '"><b>' + esc(ltitle(l)) + '</b></a><small>' + esc(l.host) + '</small><a class="btn btn-ghost sm" href="' + icsHref(l) + '" download="bistra-live.ics">🔔 ' + esc(T.add_cal) + '</a></div></div>'; }).join('') + '</div>' : '<p class="muted">' + esc(T.no_live) + '</p>') + '</section>';
   }
+  /* ---------- home (TikTok Shop main, per the ChatGPT mockup of 2026-12-18) ----------
+     hero slides with tab bar, perks, shorts, category circles, live deals, picks + category tabs,
+     3D band, new arrivals, live schedule, brands, price bands, replays, guide + seller banners.
+     No viewer / sales / rating numbers anywhere: only real product, price and schedule data. */
+  var K3 = {
+    ko: { hx_live: '지금 라이브', hx_soon: '방송 예정', hx_intro: 'TikTok Shop 소개', hx_deal: '라이브 특가', hx_3d: '3D 체험관', hx_new: '신상품',
+      hx_live_k: 'TikTok Shop 라이브', hx_live_pk: '지금 라이브에서 만나는', hx_live_ph: '방송 상품', hx_soon_pk: '방송에서 소개할',
+      hx_intro_k: 'TikTok Shop', hx_intro_h: '라이브와 숏폼에서 본 한·일 브랜드, 바로 구매', hx_intro_s: 'TikTok 라이브와 숏폼 영상으로 소개한 상품을 한곳에 모았습니다.', hx_intro_pk: '지금 많이 보는', hx_intro_ph: '추천 상품', hx_intro_go: '전체 상품 보기',
+      hx_deal_k: '라이브 특가', hx_deal_h: '방송에서 소개한 할인 상품', hx_deal_s: '정가보다 할인된 상품을 할인율이 큰 순서로 모았습니다.', hx_deal_pk: '할인율 높은 순', hx_deal_ph: '라이브 특가 상품', hx_deal_go: '특가 전체 보기',
+      hx_3d_k: '온라인에서도 생생하게', hx_3d_h: '성수 & 시부야 3D 체험관', hx_3d_s: '센터를 3D로 걸어 다니며 진열 상품을 누르면 바로 장바구니에 담깁니다.', hx_3d_pk: 'TikTok Shop KOREA · JAPAN', hx_3d_ph: '두 센터를 3D로', hx_3d_go: '3D 체험관 입장하기',
+      hx_new_k: '따끈따끈한', hx_new_h: '새로 들어온 상품', hx_new_s: '최근 등록된 상품부터 먼저 보여 드립니다.', hx_new_pk: '최근 등록 순', hx_new_ph: '신상품', hx_new_go: '신상품 전체 보기',
+      seongsu: '성수 센터', shibuya: '시부야 센터', prev: '이전', next: '다음', slide: '슬라이드', all: '전체보기',
+      pk_free: '{n} 이상 무료배송', pk_ret: '배송 완료 후 {d}일 이내 교환·반품', pk_guest: '비회원 주문조회', pk_live: '라이브 알림 받기',
+      sh_k: '짧게 보고 바로 쇼핑', sh_p: '사용 모습을 영상으로 확인하고 바로 구매해 보세요.', cat_k: '카테고리로', cat_h2: '빠르게 쇼핑하기',
+      deal_k: '방송에서 소개한', deal_h: '라이브 특가', deal_p: '할인율이 큰 상품부터 보여 드립니다.',
+      rec_h2: '지금 추천하는 상품', cat_h: '카테고리별 추천 상품',
+      new_k: '따끈따끈한', new_p: '새롭게 입고된 상품을 가장 먼저 만나보세요.',
+      sch_h: '라이브 방송 일정', sch_p: '곧 시작하는 라이브를 미리 확인하고 캘린더에 추가하세요.', sch_all: '전체 편성표',
+      brand_h: '브랜드관', brand_p: '입점 브랜드의 상품을 한곳에서 만나보세요.', brand_go: '브랜드관 바로가기',
+      price_h: '가격대별 추천', price_p: '예산에 맞는 상품을 쉽게 찾아보세요.', pb1: '1만 원 미만', pb2: '1~3만 원', pb3: '3~5만 원', pb4: '5~10만 원', pb5: '10만 원 이상', pb_none: '이 가격대 상품이 아직 없습니다.',
+      replay_h: '라이브 다시보기', replay_p: '놓친 라이브도 지금 바로 다시 보고 구매할 수 있어요.',
+      guide_h: '쇼핑 가이드', guide_p: '주문, 배송, 교환·반품 안내를 확인하세요.', guide_go: '자세히 보기',
+      seller_h: '입점·판매 문의', seller_p: 'TikTok Shop에서 라이브로 판매할 브랜드를 기다립니다.', seller_go: '문의하기',
+      f_cs: '고객센터', f_shop: '쇼핑 정보', f_seller: '셀러 센터', f_co: '회사 정보', f_seller_join: '입점 안내', f_seller_ask: '입점·제휴 문의', f_about: '회사 소개' },
+    en: { hx_live: 'Live now', hx_soon: 'Upcoming', hx_intro: 'About TikTok Shop', hx_deal: 'Live deals', hx_3d: '3D tour', hx_new: 'New',
+      hx_live_k: 'TikTok Shop Live', hx_live_pk: 'On this live', hx_live_ph: 'Featured items', hx_soon_pk: 'Coming up on air',
+      hx_intro_k: 'TikTok Shop', hx_intro_h: 'Korean & Japanese brands from live and shorts, ready to buy', hx_intro_s: 'Everything shown on TikTok lives and short videos, in one place.', hx_intro_pk: 'Popular picks', hx_intro_ph: 'Recommended', hx_intro_go: 'Shop all',
+      hx_deal_k: 'Live deals', hx_deal_h: 'Deals featured on air', hx_deal_s: 'Discounted items, biggest discount first.', hx_deal_pk: 'Biggest discounts', hx_deal_ph: 'Live deals', hx_deal_go: 'All deals',
+      hx_3d_k: 'Feel it online', hx_3d_h: 'Seongsu & Shibuya 3D tour', hx_3d_s: 'Walk the centers in 3D and tap any item on display to add it to your cart.', hx_3d_pk: 'TikTok Shop KOREA · JAPAN', hx_3d_ph: 'Two centers in 3D', hx_3d_go: 'Enter the 3D tour',
+      hx_new_k: 'Just in', hx_new_h: 'New arrivals', hx_new_s: 'Newest listings first.', hx_new_pk: 'Newest first', hx_new_ph: 'New arrivals', hx_new_go: 'All new arrivals',
+      seongsu: 'Seongsu center', shibuya: 'Shibuya center', prev: 'Previous', next: 'Next', slide: 'Slide', all: 'See all',
+      pk_free: 'Free shipping over {n}', pk_ret: 'Returns within {d} days of delivery', pk_guest: 'Guest order lookup', pk_live: 'Live reminders',
+      sh_k: 'Watch, then shop', sh_p: 'See products in use and buy right away.', cat_k: 'Shop by', cat_h2: 'category',
+      deal_k: 'Featured on air', deal_h: 'Live deals', deal_p: 'Biggest discounts first.',
+      rec_h2: 'Recommended now', cat_h: 'Picks by category',
+      new_k: 'Just in', new_p: 'The newest arrivals, first.',
+      sch_h: 'Live schedule', sch_p: 'See what is coming up and add it to your calendar.', sch_all: 'Full schedule',
+      brand_h: 'Brands', brand_p: 'Shop each brand in one place.', brand_go: 'Visit brand',
+      price_h: 'Shop by price', price_p: 'Find items that fit your budget.', pb1: 'Under ₩10k', pb2: '₩10k–30k', pb3: '₩30k–50k', pb4: '₩50k–100k', pb5: '₩100k+', pb_none: 'Nothing in this range yet.',
+      replay_h: 'Live replays', replay_p: 'Missed a live? Watch it again and shop.',
+      guide_h: 'Shopping guide', guide_p: 'Ordering, shipping and returns.', guide_go: 'Learn more',
+      seller_h: 'Sell with us', seller_p: 'We are looking for brands to sell live on TikTok Shop.', seller_go: 'Contact us',
+      f_cs: 'Customer service', f_shop: 'Shopping', f_seller: 'Sellers', f_co: 'Company', f_seller_join: 'Selling guide', f_seller_ask: 'Partnership inquiry', f_about: 'About' },
+    ja: { hx_live: 'ライブ配信中', hx_soon: '配信予定', hx_intro: 'TikTok Shopとは', hx_deal: 'ライブ特価', hx_3d: '3D体験館', hx_new: '新着',
+      hx_live_k: 'TikTok Shop ライブ', hx_live_pk: '今のライブで紹介中', hx_live_ph: '配信商品', hx_soon_pk: '配信で紹介予定',
+      hx_intro_k: 'TikTok Shop', hx_intro_h: 'ライブとショート動画で見た日韓ブランドを、すぐ購入', hx_intro_s: 'TikTokのライブやショート動画で紹介した商品をひとつに集めました。', hx_intro_pk: 'いま注目の', hx_intro_ph: 'おすすめ商品', hx_intro_go: 'すべての商品',
+      hx_deal_k: 'ライブ特価', hx_deal_h: '配信で紹介したセール商品', hx_deal_s: '割引率の大きい順に並べています。', hx_deal_pk: '割引率の高い順', hx_deal_ph: 'ライブ特価商品', hx_deal_go: 'セール一覧',
+      hx_3d_k: 'オンラインでもリアルに', hx_3d_h: '聖水 & 渋谷 3D体験館', hx_3d_s: 'センターを3Dで歩き、陳列商品をタップするとそのままカートに入ります。', hx_3d_pk: 'TikTok Shop KOREA · JAPAN', hx_3d_ph: '2つのセンターを3Dで', hx_3d_go: '3D体験館へ',
+      hx_new_k: '入荷したて', hx_new_h: '新しく入った商品', hx_new_s: '最近登録された商品から表示します。', hx_new_pk: '新しい順', hx_new_ph: '新着商品', hx_new_go: '新着一覧',
+      seongsu: '聖水センター', shibuya: '渋谷センター', prev: '前へ', next: '次へ', slide: 'スライド', all: 'すべて見る',
+      pk_free: '{n}以上で送料無料', pk_ret: '配達後{d}日以内の交換・返品', pk_guest: 'ゲスト注文照会', pk_live: 'ライブ通知',
+      sh_k: '見てすぐ買える', sh_p: '使用シーンを動画で確認して、そのまま購入できます。', cat_k: 'カテゴリーから', cat_h2: 'すぐに探す',
+      deal_k: '配信で紹介した', deal_h: 'ライブ特価', deal_p: '割引率の大きい順です。',
+      rec_h2: 'いまのおすすめ商品', cat_h: 'カテゴリー別おすすめ',
+      new_k: '入荷したて', new_p: '新しく入った商品をいち早くチェック。',
+      sch_h: 'ライブ配信スケジュール', sch_p: 'これからのライブを確認してカレンダーに追加。', sch_all: 'スケジュール一覧',
+      brand_h: 'ブランド館', brand_p: 'ブランドごとに商品をまとめました。', brand_go: 'ブランド館へ',
+      price_h: '価格帯別おすすめ', price_p: 'ご予算に合わせて探せます。', pb1: '1万ウォン未満', pb2: '1〜3万ウォン', pb3: '3〜5万ウォン', pb4: '5〜10万ウォン', pb5: '10万ウォン以上', pb_none: 'この価格帯の商品はまだありません。',
+      replay_h: 'ライブアーカイブ', replay_p: '見逃したライブも、今すぐ見て購入できます。',
+      guide_h: 'ショッピングガイド', guide_p: '注文・配送・交換・返品のご案内。', guide_go: '詳しく見る',
+      seller_h: '出店・販売のお問い合わせ', seller_p: 'TikTok Shopでライブ販売するブランドを募集しています。', seller_go: 'お問い合わせ',
+      f_cs: 'カスタマーセンター', f_shop: 'ショッピング情報', f_seller: 'セラーセンター', f_co: '会社情報', f_seller_join: '出店のご案内', f_seller_ask: '出店・提携のお問い合わせ', f_about: '会社概要' }
+  };
+  K3.zh = Object.assign({}, K3.en, { hx_live: '正在直播', hx_soon: '即将开播', hx_intro: '关于 TikTok Shop', hx_deal: '直播特价', hx_3d: '3D 体验馆', hx_new: '新品',
+    hx_live_k: 'TikTok Shop 直播', hx_live_pk: '本场直播', hx_live_ph: '直播商品', hx_soon_pk: '即将在直播中介绍',
+    hx_intro_h: '在直播和短视频中看到的韩日品牌，立即购买', hx_intro_s: '汇集了在 TikTok 直播和短视频中介绍的商品。', hx_intro_pk: '大家都在看', hx_intro_ph: '推荐商品', hx_intro_go: '查看全部商品',
+    hx_deal_k: '直播特价', hx_deal_h: '直播中介绍的优惠商品', hx_deal_s: '按折扣力度从大到小排列。', hx_deal_pk: '折扣从大到小', hx_deal_ph: '直播特价商品', hx_deal_go: '全部特价',
+    hx_3d_k: '线上也能身临其境', hx_3d_h: '圣水 & 涩谷 3D 体验馆', hx_3d_s: '在 3D 中逛中心，点击陈列商品即可加入购物车。', hx_3d_ph: '3D 逛两大中心', hx_3d_go: '进入 3D 体验馆',
+    hx_new_k: '新鲜上架', hx_new_h: '新上架商品', hx_new_s: '按上架时间从新到旧。', hx_new_pk: '最新上架', hx_new_ph: '新品', hx_new_go: '全部新品',
+    seongsu: '圣水中心', shibuya: '涩谷中心', prev: '上一张', next: '下一张', slide: '幻灯片', all: '查看全部',
+    pk_free: '满 {n} 免运费', pk_ret: '签收后 {d} 天内可退换', pk_guest: '免注册订单查询', pk_live: '直播提醒',
+    sh_k: '看完即买', sh_p: '用视频查看使用效果，直接下单。', cat_k: '按分类', cat_h2: '快速选购',
+    deal_k: '直播中介绍的', deal_h: '直播特价', deal_p: '折扣从大到小。', rec_h2: '当前推荐商品', cat_h: '分类推荐商品',
+    new_k: '新鲜上架', new_p: '第一时间看到新到商品。', sch_h: '直播日程', sch_p: '提前查看直播并加入日历。', sch_all: '全部日程',
+    brand_h: '品牌馆', brand_p: '按品牌汇总商品。', brand_go: '进入品牌馆',
+    price_h: '按价格推荐', price_p: '按预算轻松挑选。', pb1: '1 万韩元以下', pb2: '1–3 万韩元', pb3: '3–5 万韩元', pb4: '5–10 万韩元', pb5: '10 万韩元以上', pb_none: '该价格区间暂无商品。',
+    replay_h: '直播回放', replay_p: '错过的直播也能立即回看并购买。', guide_h: '购物指南', guide_p: '下单、配送与退换货说明。', guide_go: '查看详情',
+    seller_h: '入驻·销售咨询', seller_p: '欢迎品牌在 TikTok Shop 开启直播销售。', seller_go: '立即咨询',
+    f_cs: '客服中心', f_shop: '购物信息', f_seller: '商家中心', f_co: '公司信息', f_seller_join: '入驻说明', f_seller_ask: '入驻·合作咨询', f_about: '公司介绍' });
+  Object.assign(T, K3[LANG] || K3.ko);
+
+  var PBANDS = [[0, 10000], [10000, 30000], [30000, 50000], [50000, 100000], [100000, Infinity]];
+  var ICO = {
+    truck: '<path d="M2 6h11v9H2zM13 9h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6" cy="17" r="2" fill="#fff" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="17" r="2" fill="#fff" stroke="currentColor" stroke-width="1.7"/>',
+    swap: '<path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2M20 4v4h-4M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    find: '<path d="M6 3h9l4 4v6M6 3v18h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="17" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m19.5 19.5 2 2M9 9h6M9 13h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'
+  };
+  function ico(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg>'; }
+  function onSale() { return S.products.filter(function (p) { return sale(p) > 0 && p.stock > 0; }).sort(function (a, b) { return sale(b) - sale(a); }); }
+  function newest() { return S.products.slice().sort(function (a, b) { return new Date(b.created_at || 0) - new Date(a.created_at || 0); }); }
+  function picks(ps) { return ps.slice().sort(function (a, b) { return ((b.featured ? 1 : 0) - (a.featured ? 1 : 0)) || ((b.stock > 0 ? 1 : 0) - (a.stock > 0 ? 1 : 0)) || ((a.sort || 0) - (b.sort || 0)); }); }
+  function sbadge(p) { return p.is_sample ? '<span class="m-sample">' + esc(T.sample) + '</span>' : ''; }
+  /* section with a title column on the left (mockup layout) */
+  function side(k, h, p) { return '<div class="m-side">' + (k ? '<p class="k">' + esc(k) + '</p>' : '') + '<h2>' + esc(h) + ' <em aria-hidden="true">▶</em></h2>' + (p ? '<p>' + esc(p) + '</p>' : '') + '</div>'; }
+  function row(cls, sideHtml, body, href) { return '<section class="m-row ' + (cls || '') + '">' + sideHtml + '<div class="m-row-b">' + (href ? '<a class="m-all" href="' + esc(href) + '">' + esc(T.all) + ' ›</a>' : '') + body + '</div></section>'; }
+  function rail(items, label, cls) {
+    return '<div class="m-rw"><div class="m-rl ' + (cls || '') + '" tabindex="0" aria-label="' + esc(label) + '">' + items.join('') + '</div>' +
+      '<button type="button" class="m-rb prev" data-rb="-1" aria-label="' + esc(T.prev) + '" hidden>‹</button><button type="button" class="m-rb next" data-rb="1" aria-label="' + esc(T.next) + '">›</button></div>';
+  }
+  function bindRails(root) {
+    $$('.m-rw', root).forEach(function (w) {
+      var r = $('.m-rl', w), pv = $('.prev', w), nx = $('.next', w);
+      var upd = function () { pv.hidden = r.scrollLeft < 4; nx.hidden = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4; };
+      $$('[data-rb]', w).forEach(function (b) { b.onclick = function () { r.scrollBy({ left: +b.dataset.rb * r.clientWidth * .85, behavior: 'smooth' }); }; });
+      r.addEventListener('scroll', function () { clearTimeout(r.t); r.t = setTimeout(upd, 80); }, { passive: true });
+      upd();
+    });
+  }
+  /* compact card: image, discount + name, price */
+  function ccard(p, showSale) {
+    var s = sale(p);
+    return '<a class="m-cc" href="#/p/' + p.id + '"><div class="ph"><img src="' + esc(img(p.image)) + '" alt="" loading="lazy">' + sbadge(p) + (p.stock <= 0 ? '<span class="m-so">' + esc(T.soldout) + '</span>' : '') + (liveOf(p) ? '<span class="m-onair">● LIVE</span>' : '') + '</div>' +
+      '<p class="n">' + (showSale && s ? '<em>' + s + '%</em>' : '') + '<span>' + esc(pname(p)) + '</span></p><p class="pr">' + (s && !showSale ? '<em>' + s + '%</em> ' : '') + '<b>' + won(p.price) + '</b></p></a>';
+  }
+  /* grid card with a buy pill (whole card opens the product) */
+  function gcard(p) {
+    var s = sale(p);
+    return '<a class="m-gc" href="#/p/' + p.id + '"><div class="ph"><img src="' + esc(img(p.image)) + '" alt="" loading="lazy">' + sbadge(p) + (p.stock <= 0 ? '<span class="m-so">' + esc(T.soldout) + '</span>' : '') + '</div>' +
+      '<p class="n">' + esc(pname(p)) + '</p><div class="f"><p class="pr">' + (s ? '<em>' + s + '%</em> ' : '') + '<b>' + won(p.price) + '</b></p><span class="m-pill">' + esc(T.buy_now) + '</span></div></a>';
+  }
+  function hpanel(o) {
+    var body = o.ps && o.ps.length ? '<div class="m-lps">' + o.ps.slice(0, 3).map(function (p) { var s = sale(p);
+      return '<div class="m-lp"><a href="#/p/' + p.id + '" class="im"><img src="' + esc(img(p.image)) + '" alt="">' + (p.is_sample ? '<i>' + esc(T.sample) + '</i>' : '') + '</a><div class="t"><a href="#/p/' + p.id + '"><b>' + esc(pname(p)) + '</b></a><p>' + (s ? '<em>' + s + '%</em> ' : '') + '<b>' + won(p.price) + '</b></p></div><a class="btn btn-pink sm" href="#/p/' + p.id + '">' + esc(T.buy_now) + '</a></div>'; }).join('') + '</div>' : (o.extra || '');
+    return '<div class="m-hero-p"><p class="pk">' + esc(o.pk) + '</p><h3>' + esc(o.ph) + '</h3>' + body + (o.go ? '<a class="m-hero-go" href="' + esc(o.href) + '">' + esc(o.go) + ' →</a>' : '') + '</div>';
+  }
+  function hslide(o) {
+    return '<div class="m-hs" role="group" aria-roledescription="' + esc(T.slide) + '" aria-label="' + esc(o.tab) + '"><a class="m-hero-v" href="' + esc(o.href) + '">' + o.media + (o.badge ? '<span class="m-live-b' + (o.soon ? ' soon' : '') + '">' + esc(o.badge) + '</span>' : '') + (o.sample ? '<span class="m-sample">' + esc(T.sample) + '</span>' : '') +
+      '<div class="m-hero-c"><p class="k">' + esc(o.k) + '</p><h2>' + esc(o.h) + '</h2>' + (o.s ? '<p>' + esc(o.s) + '</p>' : '') + '</div></a>' + hpanel(o) + '</div>';
+  }
+  function vid(v, poster) { return '<video class="m-player" src="' + esc(vsrc(v)) + '" poster="' + esc(thumb(poster)) + '" muted loop playsinline preload="metadata"></video>'; }
+  function heroSlides() {
+    var s = [], l = currentLive() || upcoming()[0], deals = onSale(), nw = newest().filter(function (p) { return p.stock > 0; });
+    if (l) { var on = l.status === 'live';
+      s.push({ tab: on ? T.hx_live : T.hx_soon, href: '#/live/' + l.id, media: player(l), badge: on ? '● LIVE' : liveWhen(l), soon: !on, sample: l.is_sample, k: T.hx_live_k, h: ltitle(l), s: l.benefit || l.summary, pk: on ? T.hx_live_pk : T.hx_soon_pk, ph: T.hx_live_ph, ps: liveProducts(l), go: T.go_live }); }
+    s.push({ tab: T.hx_intro, href: '#/c/all', media: vid('tts-hero.mp4', 'v-tts-hero.jpg'), k: T.hx_intro_k, h: T.hx_intro_h, s: T.hx_intro_s, pk: T.hx_intro_pk, ph: T.hx_intro_ph, ps: picks(S.products).filter(function (p) { return p.stock > 0; }), go: T.hx_intro_go });
+    if (deals.length) s.push({ tab: T.hx_deal, href: '#/sale', media: vid('tts-live-b.mp4', 'v-tts-live-b.jpg'), k: T.hx_deal_k, h: T.hx_deal_h, s: T.hx_deal_s, pk: T.hx_deal_pk, ph: T.hx_deal_ph, ps: deals, go: T.hx_deal_go });
+    s.push({ tab: T.hx_3d, href: TOUR, media: vid('tts-tour.mp4', 'v-tts-tour.jpg'), k: T.hx_3d_k, h: T.hx_3d_h, s: T.hx_3d_s, pk: T.hx_3d_pk, ph: T.hx_3d_ph, go: T.hx_3d_go,
+      extra: '<div class="m-h3d"><a href="' + esc(TOUR) + '"><img src="' + esc(ROOT + 'assets/img/off-select.jpg') + '" alt=""><b>' + esc(T.seongsu) + '</b></a><a href="' + esc(TOUR) + '"><img src="' + esc(ROOT + 'assets/img/off-tokyo.jpg') + '" alt=""><b>' + esc(T.shibuya) + '</b></a></div>' });
+    if (nw.length) s.push({ tab: T.hx_new, href: '#/new', media: vid('tts-creator.mp4', 'v-tts-creator.jpg'), k: T.hx_new_k, h: T.hx_new_h, s: T.hx_new_s, pk: T.hx_new_pk, ph: T.hx_new_ph, ps: nw, go: T.hx_new_go, dot: true });
+    var n = s.length;
+    return '<section class="m-hx" aria-roledescription="carousel" aria-label="TikTok Shop"><div class="m-hx-track">' + s.map(hslide).join('') + '</div>' +
+      (n > 1 ? '<button type="button" class="m-hx-b prev" data-hx="-1" aria-label="' + esc(T.prev) + '">‹</button><button type="button" class="m-hx-b next" data-hx="1" aria-label="' + esc(T.next) + '">›</button>' +
+        '<div class="m-hx-dots" aria-hidden="true">' + s.map(function (_, i) { return '<i data-hd="' + i + '"></i>'; }).join('') + '<span class="m-hx-n"><b>1</b> / ' + n + '</span></div>' : '') +
+      '<nav class="m-hx-tabs" aria-label="' + esc(T.slide) + '">' + s.map(function (o, i) { return '<button type="button" data-ht="' + i + '"' + (i ? '' : ' aria-current="true"') + '>' + esc(o.tab) + (o.dot ? '<i class="nd">N</i>' : '') + '</button>'; }).join('') + '</nav></section>';
+  }
+  function bindHero(root) {
+    var box = $('.m-hx', root); if (!box) return;
+    var sl = $$('.m-hs', box), dots = $$('[data-hd]', box), tabs = $$('[data-ht]', box), num = $('.m-hx-n b', box), i = 0, timer, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(n) {
+      i = (n + sl.length) % sl.length;
+      sl.forEach(function (el, k) { el.hidden = k !== i; var v = $('video', el); if (v) { if (k === i) v.play().catch(function () { }); else v.pause(); } });
+      dots.forEach(function (d, k) { d.className = k === i ? 'on' : ''; });
+      tabs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      if (num) num.textContent = i + 1;
+    }
+    function auto() { clearInterval(timer); if (!reduce && sl.length > 1) timer = setInterval(function () { if (!document.body.contains(box)) return clearInterval(timer); show(i + 1); }, 7000); }
+    $$('[data-hx]', box).forEach(function (b) { b.onclick = function () { show(i + (+b.dataset.hx)); auto(); }; });
+    tabs.forEach(function (t) { t.onclick = function () { show(+t.dataset.ht); auto(); }; });
+    box.addEventListener('mouseenter', function () { clearInterval(timer); }); box.addEventListener('mouseleave', auto);
+    box.addEventListener('focusin', function () { clearInterval(timer); });
+    var x0 = null, tr = $('.m-hx-track', box);
+    tr.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    tr.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { show(i + (dx < 0 ? 1 : -1)); auto(); } });
+    show(0); auto();
+  }
+  function perks() {
+    var m = S.mall || {}, it = [];
+    if (+m.free_over > 0) it.push(['truck', F(T.pk_free, { n: won(m.free_over) }), '#/policy']);
+    it.push(['swap', F(T.pk_ret, { d: m.return_days || 7 }), '#/policy']);
+    it.push(['find', T.pk_guest, '#/lookup']);
+    it.push(['bell', T.pk_live, '#/live']);
+    return '<nav class="m-perks" aria-label="' + esc(T.guide_h) + '">' + it.map(function (x) { return '<a href="' + x[2] + '">' + ico(x[0]) + '<span>' + esc(x[1]) + '</span></a>'; }).join('') + '</nav>';
+  }
+  function shortsSec() {
+    var vs = S.products.filter(function (p) { return p.video; });
+    if (!vs.length) return '';
+    return row('m-shorts2', side(T.sh_k, T.shorts_h, T.sh_p), rail(vs.map(function (p) {
+      return '<a class="m-sv" href="#/p/' + p.id + '"><div class="ph"><video src="' + esc(vsrc(p.video)) + '" poster="' + esc(img(p.image)) + '" muted loop playsinline preload="metadata" data-auto></video>' + sbadge(p) + '<span class="pl" aria-hidden="true">▶</span></div><p class="n">' + esc(pname(p)) + '</p><p class="pr"><b>' + won(p.price) + '</b></p></a>'; }), T.shorts_h));
+  }
+  function catSec2() {
+    var cs = CATS.slice(1).map(function (c) { return [c, picks(S.products.filter(function (x) { return x.category === c; }))[0]]; }).filter(function (x) { return x[1]; });
+    if (!cs.length) return '';
+    return '<section class="m-row m-cats"><div class="m-side"><h2>' + esc(T.cat_k) + ' <br>' + esc(T.cat_h2) + '</h2></div><div class="m-row-b"><nav class="m-circ" aria-label="Category">' +
+      cs.map(function (x) { return '<a href="#/c/' + x[0] + '"><span><img src="' + esc(img(x[1].image)) + '" alt="" loading="lazy"></span><b>' + esc(T[x[0]]) + '</b></a>'; }).join('') + '</nav></div></section>';
+  }
+  function dealsSec() { var d = onSale().slice(0, 14); return d.length ? row('', side(T.deal_k, T.deal_h, T.deal_p), rail(d.map(function (p) { return ccard(p, true); }), T.deal_h), '#/sale') : ''; }
+  function tabBlock(tabs, render) {
+    return '<div class="m-seg" role="tablist">' + tabs.map(function (t, k) { return '<button type="button" role="tab" data-t="' + k + '" aria-selected="' + (k ? 'false' : 'true') + '">' + esc(t.label) + '</button>'; }).join('') + '</div>' +
+      tabs.map(function (t, k) { return '<div class="m-tabp" role="tabpanel"' + (k ? ' hidden' : '') + '>' + (t.ps.length ? render(t) : '<p class="muted">' + esc(T.pb_none) + '</p>') + '</div>'; }).join('');
+  }
+  function bindTabs(root) {
+    $$('.m-seg', root).forEach(function (bar) {
+      var bs = $$('[data-t]', bar), ps = $$('.m-tabp', bar.parentNode);
+      bs.forEach(function (b) { b.onclick = function () { bs.forEach(function (x) { x.setAttribute('aria-selected', x === b); }); ps.forEach(function (p, k) { p.hidden = k !== +b.dataset.t; }); bindRails(ps[+b.dataset.t]); }; });
+    });
+  }
+  function recSec() {
+    var feat = picks(S.products).filter(function (p) { return p.featured; }); if (!feat.length) feat = picks(S.products);
+    var tabs = CATS.slice(1).map(function (c) { return { label: T[c], href: '#/c/' + c, ps: picks(S.products.filter(function (p) { return p.category === c; })) }; }).filter(function (t) { return t.ps.length; });
+    if (!S.products.length) return '';
+    return '<section class="m-duo"><div><div class="m-duo-h"><h2>' + esc(T.rec_h2) + '</h2><a class="m-all" href="#/c/all">' + esc(T.all) + ' ›</a></div><div class="m-g4">' + feat.slice(0, 4).map(gcard).join('') + '</div></div>' +
+      '<div><div class="m-duo-h"><h2>' + esc(T.cat_h) + '</h2></div>' + tabBlock(tabs, function (t) { return '<div class="m-g4">' + t.ps.slice(0, 4).map(gcard).join('') + '</div>'; }) + '</div></section>';
+  }
+  function band() {
+    return '<section class="m-band"><div class="m-band-t"><p class="k">' + esc(T.hx_3d_k) + '</p><h2>' + esc(T.hx_3d_h) + '</h2><p>' + esc(T.hx_3d_s) + '</p><a class="btn btn-pink" href="' + esc(TOUR) + '">' + esc(T.hx_3d_go) + ' ›</a></div>' +
+      '<a class="m-band-i" href="' + esc(TOUR) + '"><img src="' + esc(ROOT + 'assets/img/off-select.jpg') + '" alt="" loading="lazy"><span><b>' + esc(T.seongsu) + '</b><small>SEOUL SEONGSU</small></span></a>' +
+      '<a class="m-band-i" href="' + esc(TOUR) + '"><img src="' + esc(ROOT + 'assets/img/off-tokyo.jpg') + '" alt="" loading="lazy"><span><b>' + esc(T.shibuya) + '</b><small>TOKYO SHIBUYA</small></span></a></section>';
+  }
+  function newSec() { var n = newest().slice(0, 14); return n.length ? row('', side(T.new_k, T.new_h, T.new_p), rail(n.map(function (p) { return ccard(p); }), T.new_h), '#/new') : ''; }
+  function schedSec() {
+    var up = upcoming().slice(0, 3);
+    if (!up.length && !currentLive()) return '';
+    return '<section class="m-row m-pinkrow">' + side('', T.sch_h, T.sch_p) + '<div class="m-row-b"><div class="m-sch">' + (up.length ? up.map(function (l) {
+      return '<div class="m-si"><a class="ph" href="#/live/' + l.id + '"><img src="' + esc(thumb(l.thumbnail)) + '" alt="" loading="lazy">' + (l.is_sample ? '<span class="m-sample">' + esc(T.sample) + '</span>' : '') + '</a><a class="t" href="#/live/' + l.id + '"><em>' + esc(liveWhen(l)) + '</em><b>' + esc(ltitle(l)) + '</b><small>' + esc(l.host || '') + '</small></a><a class="bell" href="' + icsHref(l) + '" download="tiktokshop-live.ics" aria-label="' + esc(T.add_cal) + '" title="' + esc(T.add_cal) + '">' + ico('bell') + '</a></div>'; }).join('') : '<p class="muted">' + esc(T.no_live) + '</p>') +
+      '<a class="m-sch-all" href="#/live">' + ico('bell') + esc(T.sch_all) + '</a></div></div></section>';
+  }
+  function brandSec() {
+    var bs = {}; S.products.forEach(function (p) { if (p.brand) (bs[p.brand] = bs[p.brand] || []).push(p); });
+    var ks = Object.keys(bs).sort(function (a, b) { return bs[b].length - bs[a].length || a.localeCompare(b); }).slice(0, 4);
+    if (!ks.length) return '';
+    return row('', side('', T.brand_h, T.brand_p), '<div class="m-bc4">' + ks.map(function (b) { var ps = picks(bs[b]);
+      return '<a class="m-bc" href="#/brand/' + encodeURIComponent(b) + '"><b>' + esc(b) + '</b>' + (ps.some(function (p) { return p.is_sample; }) ? '<span class="m-sample">' + esc(T.sample) + '</span>' : '') + '<div class="ims">' + ps.slice(0, 3).map(function (p) { return '<img src="' + esc(img(p.image)) + '" alt="" loading="lazy">'; }).join('') + '</div><small>' + esc(T.brand_go) + ' ›</small></a>'; }).join('') + '</div>', '#/brands');
+  }
+  function priceSec() {
+    if (!S.products.length) return '';
+    var tabs = PBANDS.map(function (b, k) { return { label: T['pb' + (k + 1)], ps: picks(S.products.filter(function (p) { return p.price >= b[0] && p.price < b[1]; })) }; });
+    return row('', side('', T.price_h, T.price_p), tabBlock(tabs, function (t) { return rail(t.ps.slice(0, 12).map(function (p) {
+      return '<a class="m-mc" href="#/p/' + p.id + '"><span class="ph"><img src="' + esc(img(p.image)) + '" alt="" loading="lazy">' + (p.is_sample ? '<i>' + esc(T.sample) + '</i>' : '') + '</span><span class="t"><span>' + esc(pname(p)) + '</span><b>' + won(p.price) + '</b></span></a>'; }), t.label, 'm-rl-mini'); }));
+  }
+  function replaySec() {
+    var past = S.lives.filter(function (l) { return l.status === 'ended'; }).sort(function (a, b) { return new Date(b.starts_at) - new Date(a.starts_at); }).slice(0, 10);
+    if (!past.length) return '';
+    return row('', side('', T.replay_h, T.replay_p), rail(past.map(function (l) { return '<a class="m-rp" href="#/live/' + l.id + '"><div class="ph"><img src="' + esc(thumb(l.thumbnail)) + '" alt="" loading="lazy">' + (l.is_sample ? '<span class="m-sample">' + esc(T.sample) + '</span>' : '') + '<span class="rp">▶ ' + esc(T.replay) + '</span></div><b>' + esc(ltitle(l)) + '</b></a>'; }), T.replay_h), '#/live');
+  }
+  function guideSec() {
+    return '<section class="m-duo2"><a class="m-pb" href="#/policy"><div><h2>' + esc(T.guide_h) + ' <em aria-hidden="true">▶</em></h2><p>' + esc(T.guide_p) + '</p><span class="m-wpill">' + esc(T.guide_go) + ' ›</span></div><img src="' + esc(ROOT + 'assets/img/biz-shop.jpg') + '" alt="" loading="lazy"></a>' +
+      '<a class="m-pb" href="' + esc(siteUrl('contact')) + '?type=brand"><div><h2>' + esc(T.seller_h) + ' <em aria-hidden="true">▶</em></h2><p>' + esc(T.seller_p) + '</p><span class="m-wpill">' + esc(T.seller_go) + ' ›</span></div><img src="' + esc(ROOT + 'assets/img/biz-live.jpg') + '" alt="" loading="lazy"></a></section>';
+  }
+
   function home() {
     track('mall');
-    var feat = S.products.filter(function (p) { return p.featured; }); if (!feat.length) feat = S.products.slice(0, 8);
-    frame(closedNote() + liveHero() + shortsRail() + catChips() +
-      '<section class="m-sec"><div class="m-sec-h"><h2>' + esc(T.rec_h) + '</h2><p>' + esc(T.rec_p) + '</p><a href="#/c/all">' + esc(T.more) + ' ›</a></div><div class="m-grid">' + feat.slice(0, feat.length >= 8 ? 8 : 4).map(pcard).join('') + '</div></section>' +
-      schedule(4) + (S.products.some(function (p) { return p.is_sample; }) ? '<p class="notice">' + esc(T.samples_note) + '</p>' : ''), true);
+    frame(closedNote() + heroSlides() + perks() + shortsSec() + catSec2() + dealsSec() + recSec() + band() + newSec() + schedSec() + brandSec() + priceSec() + replaySec() + guideSec() +
+      (S.products.some(function (p) { return p.is_sample; }) ? '<p class="notice">' + esc(T.samples_note) + '</p>' : ''), true);
+    var mv = $('#mv'); bindHero(mv); bindTabs(mv); bindRails(mv);
   }
 
   /* ---------- listing ---------- */
@@ -513,7 +758,7 @@
     var ps = liveProducts(l), nx = upcoming().filter(function (x) { return x.id !== id; })[0];
     var badge_ = l.status === 'live' ? '● LIVE' : l.status === 'ended' ? T.replay : liveWhen(l);
     frame('<div class="m-live"><div class="m-live-v">' + player(l, { controls: l.status === 'ended' }) + '<div class="m-live-top"><span class="m-live-b ' + (l.status === 'live' ? '' : 'soon') + '">' + esc(badge_) + '</span>' + (l.is_sample ? '<span class="m-sample">' + esc(T.sample_live) + '</span>' : '') + '<a class="m-live-x" href="#/live" aria-label="' + esc(T.close) + '">×</a></div>' +
-      '<div class="m-live-cap"><p class="k">BISTRA MALL</p><h1>' + esc(ltitle(l)) + '</h1><p>' + esc(l.summary) + '</p>' + (l.benefit ? '<span class="m-chip">🎁 ' + esc(l.benefit) + '</span>' : '') + '</div></div>' +
+      '<div class="m-live-cap"><p class="k">TikTok Shop</p><h1>' + esc(ltitle(l)) + '</h1><p>' + esc(l.summary) + '</p>' + (l.benefit ? '<span class="m-chip">🎁 ' + esc(l.benefit) + '</span>' : '') + '</div></div>' +
       '<aside class="m-live-side"><h2>' + esc(T.live_products) + ' <small>' + ps.length + '</small></h2><div class="m-live-ps">' + ps.map(function (p) { return minicard(p, 'add'); }).join('') + '</div>' +
       (l.status === 'scheduled' ? '<a class="btn btn-dark" href="' + icsHref(l) + '" download="bistra-live.ics">🔔 ' + esc(T.add_cal) + '</a>' : '') + (l.platform !== 'video' && l.url ? '<a class="btn btn-ghost" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(T.watch_app) + ' ↗</a>' : '') +
       (nx ? '<a class="m-next" href="#/live/' + nx.id + '"><img src="' + esc(thumb(nx.thumbnail)) + '" alt=""><div><small>' + esc(T.next_live) + ' · ' + esc(liveWhen(nx)) + '</small><b>' + esc(ltitle(nx)) + '</b></div></a>' : '') + '</aside></div>', true);
@@ -699,7 +944,7 @@
     }).catch(function () { $('#m-toss-methods').innerHTML = '<p class="m-err">' + esc(T.pay_off) + '</p>'; });
   }
   function requestToss(o, v) {
-    var back = PAGE + '?pay=', base = { orderId: o.order_no, orderName: o.order_name || 'BISTRA MALL', successUrl: back + 'ok', failUrl: back + 'fail', customerName: v.orderer || v.name, customerMobilePhone: digits(v.orderer_phone || v.phone) };
+    var back = PAGE + '?pay=', base = { orderId: o.order_no, orderName: o.order_name || 'TikTok Shop', successUrl: back + 'ok', failUrl: back + 'fail', customerName: v.orderer || v.name, customerMobilePhone: digits(v.orderer_phone || v.phone) };
     if (v.email) base.customerEmail = v.email;
     if (CO.widgets) return CO.widgets.setAmount({ currency: 'KRW', value: o.total }).then(function () { return CO.widgets.requestPayment(base); });
     if (CO.payment) {
@@ -717,7 +962,7 @@
     var m = S.mall, mallBase = location.origin + location.pathname.replace(/\/[^\/]*$/, '');
     var reply = B.sb + '/functions/v1/bistra-ksnet?ord=' + encodeURIComponent(o.order_no) + '&ret=' + encodeURIComponent(mallBase);
     // field set mirrors the working KSPayWeb V1.4 integration (mirrorphoto.kr)
-    var f = { sndStoreid: m.ksnet_store_id, sndReply: reply, sndNotiUrl: reply, sndOrdernumber: o.order_no, sndGoodname: 'BISTRA MALL ' + o.order_no, sndAmount: String(o.total),
+    var f = { sndStoreid: m.ksnet_store_id, sndReply: reply, sndNotiUrl: reply, sndOrdernumber: o.order_no, sndGoodname: 'TikTok Shop ' + o.order_no, sndAmount: String(o.total),
       sndOrdername: /^[\x20-\x7e]+$/.test(v.orderer || v.name || '') ? (v.orderer || v.name) : 'BISTRA CUSTOMER', sndEmail: v.email || '', sndMobile: digits(v.orderer_phone || v.phone), sndPaymethod: '1000000000', sndGoodType: '1',
       sndCurrencytype: 'WON', sndShowcard: 'C', sndCharset: 'UTF-8', reCommConId: '', reCommType: '', reHash: '' };
     var old = document.getElementById('KSPayWeb'); if (old) old.remove();
@@ -958,7 +1203,7 @@
     else if (h === 'policy') policyView();
     else home();
     window.scrollTo({ top: 0 });
-    document.title = 'BISTRA MALL';
+    document.title = 'TikTok Shop';
   }
   app.innerHTML = '<p class="muted">' + esc(T.loading) + '</p>';
   load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js').then(function () {

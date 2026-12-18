@@ -475,7 +475,7 @@ $('#ppWrap').addEventListener('click', e => {
     $('#ppmsg').textContent = t('added'); renderCart(); bump();
   }
 });
-// cart shared with BISTRA MALL (localStorage bistra_cart: [{id, option, qty, sel}])
+// cart shared with TikTok Shop (localStorage bistra_cart: [{id, option, qty, sel}])
 const CK = 'bistra_cart';
 const MALL = BASE + 'mall/?lang=' + (LANGS.includes(lang) ? lang : 'ko');
 const loadRaw = () => { try { const a = JSON.parse(localStorage.getItem(CK) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
