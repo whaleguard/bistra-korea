@@ -25,12 +25,12 @@
       cp_new: '쿠폰 만들기', cp_code: '쿠폰 코드', cp_name: '쿠폰 이름', cp_kind: '종류', cpk_amount: '정액 할인', cpk_percent: '정률 할인(%)', cpk_ship: '배송비 무료', cp_value: '할인 값', cp_min: '최소 주문금액', cp_max: '최대 할인(정률)', cp_start: '시작', cp_end: '종료',
       cp_limit: '총 사용 한도(0=무제한)', cp_used: '사용', cp_once: '휴대폰 번호당 1회', cp_members: '회원 전용', cp_active: '사용 가능',
       lv_new: '방송 등록', lv_title: '방송 제목', lv_title_ja: '방송 제목(일본어)', lv_host: '진행자', lv_sum: '소개', lv_platform: '플랫폼', lv_url: '방송 주소 (유튜브/틱톡/mp4)', lv_replay: '다시보기 주소', lv_thumb: '썸네일 (파일명 또는 URL)',
-      lv_status: '상태', lvs_scheduled: '예정', lvs_live: '방송 중', lvs_ended: '종료', lvs_hidden: '숨김', lv_start: '시작', lv_end: '종료', lv_products: '방송 상품', lv_benefit: '방송 혜택', lv_hint: '유튜브는 틱톡몰 안에서 바로 재생됩니다. 틱톡·인스타 라이브는 외부 앱 연결 버튼으로 표시됩니다.',
+      lv_status: '상태', lvs_scheduled: '예정', lvs_live: '방송 중', lvs_ended: '종료', lvs_hidden: '숨김', lv_start: '시작', lv_end: '종료', lv_products: '방송 상품', lv_benefit: '방송 혜택', lv_hint: '유튜브는 틱톡샵 몰 안에서 바로 재생됩니다. 틱톡·인스타 라이브는 외부 앱 연결 버튼으로 표시됩니다.',
       ms_pay: '결제 수단', ms_pay_bank: '무통장입금 사용', ms_pay_toss: '토스페이먼츠 사용', ms_toss_key: '토스 클라이언트 키 (test_ck_/live_ck_ 또는 test_gck_/live_gck_)',
       ms_toss_hint: '시크릿 키는 여기 넣지 마세요. Supabase → Edge Functions → Secrets 에 TOSS_SECRET_KEY 로 저장합니다. 토스 웹훅 URL: https://eqsswegpkkyiargzggug.supabase.co/functions/v1/bistra-pay',
       ms_ship: '배송·반품 정책', ms_jeju: '제주 추가 배송비', ms_remote: '도서산간 추가 배송비', ms_zips: '추가 배송비 우편번호 구간 (한 줄에 시작-끝-jeju|remote)', ms_ret_fee: '반품 배송비(편도)', ms_ex_fee: '교환 배송비(왕복)',
       ms_ret_days: '반품 가능 기간(일)', ms_conf_days: '자동 구매확정(배송완료 후 일)', ms_bank_days: '무통장 입금 기한(일)', ms_ret_addr: '반품 주소',
-      biz_head: '사업자 정보 (틱톡몰 하단 법정 표기)', biz_company: '상호', biz_ceo: '대표자', biz_no: '사업자등록번호', biz_mail: '통신판매업 신고번호', biz_addr: '사업장 주소', biz_tel: '고객센터 전화', biz_email: '고객센터 이메일', biz_cpo: '개인정보보호책임자', biz_hosting: '호스팅 제공자'
+      biz_head: '사업자 정보 (틱톡샵 몰 하단 법정 표기)', biz_company: '상호', biz_ceo: '대표자', biz_no: '사업자등록번호', biz_mail: '통신판매업 신고번호', biz_addr: '사업장 주소', biz_tel: '고객센터 전화', biz_email: '고객센터 이메일', biz_cpo: '개인정보보호책임자', biz_hosting: '호스팅 제공자'
     },
     en: {
       t_claims: 'Cancels & returns', t_coupons: 'Coupons', t_lives: 'Live shows', pr_images: 'More images (comma separated)', pr_video: 'Sales video (mp4 file or URL)',

@@ -706,3 +706,9 @@ details.m-box summary{cursor:pointer;min-height:32px;display:flex;align-items:ce
 .sc-card span{color:#d1d5db;font-size:14.5px}
 .sc-live{position:absolute;left:16px;top:16px;background:#FE2C55;color:#fff;font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px}
 @media (max-width:760px){.showcase{grid-template-columns:1fr}}
+/* long menu labels ("틱톡샵 몰", "TikTok Shop Mall"): keep each label on one line, switch to the menu button before they collide */
+.gnav>li>a{white-space:nowrap}
+@media (min-width:1181px) and (max-width:1460px){.gnav{gap:0}.gnav>li>a{padding:0 8px;letter-spacing:.01em}.hdr-tools{gap:8px}}
+@media (min-width:1181px) and (max-width:1400px){.gnav,.hdr-tools .btn{display:none}.burger{display:grid}.hdr-tools{margin-left:auto}}
+@media (min-width:1181px) and (max-width:1940px){html[lang=en] .gnav,html[lang=en] .hdr-tools .btn{display:none}html[lang=en] .burger{display:grid}html[lang=en] .hdr-tools{margin-left:auto}}
+@media (min-width:1181px) and (max-width:1760px){html[lang=ja] .gnav,html[lang=ja] .hdr-tools .btn{display:none}html[lang=ja] .burger{display:grid}html[lang=ja] .hdr-tools{margin-left:auto}}
