@@ -14,17 +14,17 @@
 
   var I4 = {
     ko: {
-      sec_sales: '영업·홈페이지', sec_live: '라이브 방송', sec_mall: '몰',
+      sec_sales: '영업·홈페이지', sec_live: '라이브 방송', sec_mall: '틱톡몰',
       g_s_overview: '현황', g_l_overview: '현황', g_m_overview: '현황', g_conf: '설정', g_l_show: '방송', g_l_order: '주문·배송', g_m_goods: '상품', g_m_order: '주문·배송', g_m_money: '마케팅·정산', g_site: '홈페이지', g_sales: '영업·입점',
       t_salesdash: '영업 현황', t_onboard: '입점 심사', t_restrict: '입점 제한·중지', t_dash: '접속 통계', t_livedash: '라이브 현황', t_lives: '방송 편성', t_liveapply: '방송 신청', t_liveorders: '방송 주문', t_liveship: '방송 주문 배송',
-      t_malldash: '몰 현황', t_products: '상품 등록·관리', t_bymerchant: '입점사별 상품', t_shipping: '배송 관리',
+      t_malldash: '틱톡몰 현황', t_products: '상품 등록·관리', t_bymerchant: '입점사별 상품', t_shipping: '배송 관리',
       // sales overview
       sd_new: '새 문의', sd_review: '검토 중 문의', sd_week: '최근 7일 문의', sd_pipeline: '입점 진행 중', sd_livem: '운영 중 입점사', sd_restricted: '중지·종료', sd_expiring: '계약 만료 30일 이내', sd_views7: '최근 7일 페이지뷰',
       sd_recent: '처리할 문의', sd_bykind: '문의 유형 (전체)', sd_funnel: '입점 단계', sd_go_inq: '문의 전체 보기', sd_go_board: '입점 심사 보드', sd_none: '없습니다.',
       // onboarding
       ob_inbox: '입점 문의 (미등록)', ob_lead_hint: '입점·해외진출 문의 중 아직 입점사로 등록되지 않은 건입니다.', ob_make: '입점사로 등록', ob_made: '입점사로 등록했습니다.', ob_prev: '◀', ob_next: '▶', ob_detail: '상세', ob_more: '건 더 있음', ob_move_fail: '단계를 바꾸지 못했습니다: ',
       // restrictions
-      rs_lead: '판매를 멈춰야 하는 입점사를 관리합니다. 「판매 중지」를 누르면 입점사 단계가 중지로 바뀌고, 그 입점사의 판매중 상품이 모두 중지되어 몰에서 내려갑니다.',
+      rs_lead: '판매를 멈춰야 하는 입점사를 관리합니다. 「판매 중지」를 누르면 입점사 단계가 중지로 바뀌고, 그 입점사의 판매중 상품이 모두 중지되어 틱톡몰에서 내려갑니다.',
       rs_expiring: '계약 만료 임박·경과 (운영 중)', rs_stopped: '중지·종료된 입점사', rs_live_products: '판매중 상품', rs_paused_products: '중지된 상품', rs_cend: '계약 종료', rs_days: '일 남음', rs_over: '일 지남',
       rs_pause: '판매 중지', rs_resume: '운영 재개', rs_relist: '중지 상품 다시 판매', rs_end: '종료 처리', rs_reason: '사유를 적어 주세요 (입점사 메모에 기록됩니다)', rs_done_pause: '판매 중지: 상품 {n}개를 내렸습니다.', rs_done_relist: '상품 {n}개를 다시 판매중으로 바꿨습니다.', rs_done: '처리했습니다.',
       rs_relist_q: '이 입점사의 중지된 상품을 모두 판매중으로 바꿉니다. 다른 이유로 중지한 상품도 함께 바뀝니다. 계속할까요?', rs_none: '해당 입점사가 없습니다.',
@@ -45,10 +45,10 @@
       bm_lead: '입점사별로 등록된 상품과 판매 현황입니다. 행을 누르면 그 입점사의 상품 목록으로 이동합니다.', bm_total: '전체', bm_live: '판매중', bm_review: '심사중', bm_draft: '작성중', bm_paused: '중지', bm_stock: '총 재고', bm_low: '재고 부족', bm_sales30: '30일 판매액', bm_none_m: '(입점사 미지정)', bm_info: '입점사 정보'
     },
     en: {
-      sec_sales: 'Sales & website', sec_live: 'Live shows', sec_mall: 'Mall',
+      sec_sales: 'Sales & website', sec_live: 'Live shows', sec_mall: 'TikTok Mall',
       g_s_overview: 'Overview', g_l_overview: 'Overview', g_m_overview: 'Overview', g_conf: 'Settings', g_l_show: 'Shows', g_l_order: 'Orders & shipping', g_m_goods: 'Products', g_m_order: 'Orders & shipping', g_m_money: 'Marketing & payouts', g_site: 'Website', g_sales: 'Sales & merchants',
       t_salesdash: 'Sales overview', t_onboard: 'Onboarding', t_restrict: 'Restrictions', t_dash: 'Traffic', t_livedash: 'Live overview', t_lives: 'Schedule', t_liveapply: 'Show requests', t_liveorders: 'Show orders', t_liveship: 'Show shipping',
-      t_malldash: 'Mall overview', t_products: 'Products', t_bymerchant: 'By merchant', t_shipping: 'Shipping',
+      t_malldash: 'TikTok Mall overview', t_products: 'Products', t_bymerchant: 'By merchant', t_shipping: 'Shipping',
       sd_new: 'New inquiries', sd_review: 'In review', sd_week: 'Inquiries (7 days)', sd_pipeline: 'Onboarding', sd_livem: 'Active merchants', sd_restricted: 'Paused / ended', sd_expiring: 'Contracts ending ≤30 days', sd_views7: 'Page views (7 days)',
       sd_recent: 'Inquiries to handle', sd_bykind: 'Inquiry types (all)', sd_funnel: 'Merchant stages', sd_go_inq: 'All inquiries', sd_go_board: 'Onboarding board', sd_none: 'None.',
       ob_inbox: 'Merchant inquiries (not registered)', ob_lead_hint: 'Expansion inquiries not yet registered as merchants.', ob_make: 'Register merchant', ob_made: 'Merchant registered.', ob_prev: '◀', ob_next: '▶', ob_detail: 'Details', ob_more: ' more', ob_move_fail: 'Could not change stage: ',
@@ -68,16 +68,16 @@
     }
   };
   I4.ja = Object.assign({}, I4.en, {
-    sec_sales: '営業・ホームページ', sec_live: 'ライブ配信', sec_mall: 'モール',
+    sec_sales: '営業・ホームページ', sec_live: 'ライブ配信', sec_mall: 'TikTokモール',
     g_s_overview: '現況', g_l_overview: '現況', g_m_overview: '現況', g_conf: '設定', g_l_show: '配信', g_l_order: '注文・配送', g_m_goods: '商品', g_m_order: '注文・配送', g_m_money: 'マーケティング・精算', g_site: 'ホームページ', g_sales: '営業・出店',
     t_salesdash: '営業現況', t_onboard: '出店審査', t_restrict: '出店制限・停止', t_dash: 'アクセス統計', t_livedash: 'ライブ現況', t_lives: '配信編成', t_liveapply: '配信申込', t_liveorders: '配信注文', t_liveship: '配信注文の配送',
-    t_malldash: 'モール現況', t_products: '商品登録・管理', t_bymerchant: '出店者別商品', t_shipping: '配送管理'
+    t_malldash: 'TikTokモール現況', t_products: '商品登録・管理', t_bymerchant: '出店者別商品', t_shipping: '配送管理'
   });
   I4.zh = Object.assign({}, I4.en, {
-    sec_sales: '销售·官网', sec_live: '直播', sec_mall: '商城',
+    sec_sales: '销售·官网', sec_live: '直播', sec_mall: 'TikTok商城',
     g_s_overview: '概况', g_l_overview: '概况', g_m_overview: '概况', g_conf: '设置', g_l_show: '直播', g_l_order: '订单·配送', g_m_goods: '商品', g_m_order: '订单·配送', g_m_money: '营销·结算', g_site: '官网', g_sales: '销售·入驻',
     t_salesdash: '销售概况', t_onboard: '入驻审核', t_restrict: '入驻限制·暂停', t_dash: '访问统计', t_livedash: '直播概况', t_lives: '直播排期', t_liveapply: '直播申请', t_liveorders: '直播订单', t_liveship: '直播订单配送',
-    t_malldash: '商城概况', t_products: '商品管理', t_bymerchant: '按商家商品', t_shipping: '配送管理'
+    t_malldash: 'TikTok商城概况', t_products: '商品管理', t_bymerchant: '按商家商品', t_shipping: '配送管理'
   });
 
   /* ---------- helpers ---------- */
