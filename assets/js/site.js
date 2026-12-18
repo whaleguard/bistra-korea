@@ -189,7 +189,7 @@
       .then(function (rows) {
         var p = rows[0];
         if (!p) { location.replace(U('insights')); return; }
-        document.title = p.title + ' | BISTRA KOREA';
+        document.title = p.title + ' | TikTok Shop';
         $('[data-post-title]').textContent = p.title;
         var cr = $('.crumbs [aria-current]'); if (cr) cr.textContent = p.title;
         $('[data-post-meta]').textContent = (p.category || '') + (p.published_at ? ' · ' + p.published_at.slice(0, 10) : '');
