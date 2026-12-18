@@ -34,6 +34,54 @@
     send((LANG + '/' + base).replace(/\/$/, ''), document.body.dataset.kind || 'page');
   })();
 
+  /* ---------- site settings from admin: analytics tags + floating KakaoTalk / call buttons ---------- */
+  (function () {
+    if (!B.sb) return;
+    var KEY = 'bistra_site_cfg', cfg = null;
+    try { var c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < 5 * 60e3) cfg = c.v; } catch (e) {}
+    function run(v) {
+      v = v || {};
+      var a = v.analytics || {}, bot = /bot|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent);
+      var add = function (src, onload) { var sc = document.createElement('script'); sc.async = true; sc.src = src; if (onload) sc.onload = onload; document.head.appendChild(sc); };
+      if (!bot && /^G-[A-Z0-9]{4,15}$/.test(a.ga4 || '')) {
+        window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date()); window.gtag('config', a.ga4); add('https://www.googletagmanager.com/gtag/js?id=' + a.ga4);
+      }
+      if (!bot && /^[A-Za-z0-9_]{5,30}$/.test(a.naver || '')) {
+        add('https://wcs.pstatic.net/wcslog.js', function () { try { window.wcs_add = window.wcs_add || {}; window.wcs_add.wa = a.naver; if (window.wcs) window.wcs_do(); } catch (e) {} });
+      }
+      if (!bot && /^[A-Z0-9]{10,30}$/.test(a.tiktok || '')) {
+        (function (w, d, t) { w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || []; ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie'];
+          ttq.setAndDefer = function (o, m) { o[m] = function () { o.push([m].concat(Array.prototype.slice.call(arguments, 0))); }; }; for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+          ttq.load = function (e) { var u = 'https://analytics.tiktok.com/i18n/pixel/events.js'; ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = u; ttq._t = ttq._t || {}; ttq._t[e] = +new Date(); ttq._o = ttq._o || {}; ttq._o[e] = {}; add(u + '?sdkid=' + e + '&lib=' + t); };
+          ttq.load(a.tiktok); ttq.page(); })(window, document, 'ttq');
+      }
+      if (!bot && /^\d{8,20}$/.test(a.meta || '')) {
+        var f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); }; if (!window._fbq) window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+        add('https://connect.facebook.net/en_US/fbevents.js'); window.fbq('init', a.meta); window.fbq('track', 'PageView');
+      }
+      // floating buttons
+      var fl = v.float || {}, isMall = document.body.dataset.kind === 'mall', where = fl.where || 'all';
+      if ((where === 'site' && isMall) || (where === 'mall' && !isMall)) return;
+      if (fl.mobile_only && window.innerWidth > 900) return;
+      var L = { ko: ['카카오톡 상담', '전화 상담'], en: ['KakaoTalk chat', 'Call us'], ja: ['カカオトーク相談', '電話で相談'], zh: ['KakaoTalk 咨询', '电话咨询'] }[LANG] || ['KakaoTalk', 'Call'];
+      var k = fl.kakao || {}, cl = fl.call || {}, html = '';
+      if (k.on && /^https:\/\/(pf|open)\.kakao\.com\/[A-Za-z0-9_\-\/]+$/.test(k.url || '')) html += '<a class="fab fab-kakao" href="' + esc(k.url) + '" target="_blank" rel="noopener" aria-label="' + esc(L[0]) + '" data-fab="kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="currentColor"/></svg><span>' + esc(L[0]) + '</span></a>';
+      var tel = String(cl.tel || '').replace(/[^0-9+]/g, '');
+      if (cl.on && tel.length >= 7 && tel.length <= 16) html += '<a class="fab fab-call" href="tel:' + esc(tel) + '" aria-label="' + esc(L[1]) + ' ' + esc(cl.tel) + '" data-fab="call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/></svg><span>' + esc(L[1]) + '</span></a>';
+      if (!html) return;
+      var box = document.createElement('div'); box.className = 'fabs ' + (fl.side === 'left' ? 'left' : 'right') + (isMall ? ' in-mall' : ''); box.innerHTML = html;
+      document.body.appendChild(box);
+      box.addEventListener('click', function (e) { var t = e.target.closest('[data-fab]'); if (t && window.BISTRA_TRACK) window.BISTRA_TRACK('fab/' + t.dataset.fab, 'event'); });
+    }
+    if (cfg) { run(cfg); return; }
+    fetch(B.sb + '/rest/v1/bistra_settings?select=value&key=eq.site', { headers: { apikey: B.key } }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+      var v = (rows && rows[0] && rows[0].value) || {};
+      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}
+      run(v);
+    }).catch(function () {});
+  })();
+
   /* ---------- mobile menu ---------- */
   var burger = $('.burger'), mnav = $('#mnav');
   function setMenu(open) {

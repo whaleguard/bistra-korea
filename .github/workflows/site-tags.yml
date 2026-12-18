@@ -1,0 +1,30 @@
+# Copies the search-engine verification codes saved in the admin (사이트 설정) into every page's <head>.
+# Runs every 15 minutes and can be started by hand from the Actions tab.
+name: site verification tags
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: site-tags
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply tags from admin settings
+        run: python3 .github/scripts/site_tags.py .
+      - name: Commit and publish if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "no change"; exit 0; fi
+          git config user.name "site-tags bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Update search-engine verification tags from admin settings"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed; the next push will publish it"

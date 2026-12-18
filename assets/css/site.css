@@ -712,3 +712,17 @@ details.m-box summary{cursor:pointer;min-height:32px;display:flex;align-items:ce
 @media (min-width:1181px) and (max-width:1400px){.gnav,.hdr-tools .btn{display:none}.burger{display:grid}.hdr-tools{margin-left:auto}}
 @media (min-width:1181px) and (max-width:1940px){html[lang=en] .gnav,html[lang=en] .hdr-tools .btn{display:none}html[lang=en] .burger{display:grid}html[lang=en] .hdr-tools{margin-left:auto}}
 @media (min-width:1181px) and (max-width:1760px){html[lang=ja] .gnav,html[lang=ja] .hdr-tools .btn{display:none}html[lang=ja] .burger{display:grid}html[lang=ja] .hdr-tools{margin-left:auto}}
+/* floating KakaoTalk / call buttons (turned on in admin › 사이트 설정) */
+.fabs{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;flex-direction:column;gap:10px}
+.fabs.right{right:16px}.fabs.left{left:16px}
+.fab{display:flex;align-items:center;gap:8px;height:52px;min-width:52px;padding:0 16px 0 14px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .15s}
+.fab:hover{transform:translateY(-2px)}
+.fab svg{width:24px;height:24px;flex:none}
+.fab-kakao{background:#FEE500;color:#191919}
+.fab-call{background:#111;color:#fff}
+@media (max-width:900px){
+  .fab{width:52px;padding:0;justify-content:center}
+  .fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .fabs.in-mall{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media print{.fabs{display:none}}

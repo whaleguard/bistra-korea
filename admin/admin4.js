@@ -18,6 +18,13 @@
       g_s_overview: '현황', g_l_overview: '현황', g_m_overview: '현황', g_conf: '설정', g_l_show: '방송', g_l_order: '주문·배송', g_m_goods: '상품', g_m_order: '주문·배송', g_m_money: '마케팅·정산', g_site: '홈페이지', g_sales: '영업·입점',
       t_salesdash: '영업 현황', t_onboard: '입점 심사', t_restrict: '입점 제한·중지', t_dash: '접속 통계', t_livedash: '라이브 현황', t_lives: '방송 편성', t_liveapply: '방송 신청', t_liveorders: '방송 주문', t_liveship: '방송 주문 배송',
       t_malldash: '틱톡샵 현황', t_products: '상품 등록·관리', t_bymerchant: '입점사별 상품', t_shipping: '배송 관리',
+      // site settings
+      t_siteset: '사이트 설정', ss_verify: '검색엔진 인증 태그', ss_verify_p: '각 검색엔진 웹마스터 도구에서 「HTML 태그(메타 태그)」 방식을 고르고 받은 코드를 붙여 넣으세요. 메타 태그 전체를 붙여 넣어도 코드만 저장됩니다. 저장하면 보통 15~30분 안에 모든 페이지 &lt;head&gt;에 자동으로 들어갑니다.',
+      ss_console: '콘솔 열기', ss_live: '사이트 반영됨', ss_pending: '반영 대기', ss_empty: '미입력', ss_bad: '형식 확인', ss_ok: '형식 정상',
+      ss_an: '분석·광고 태그', ss_an_p: '아이디만 넣으면 홈페이지와 틱톡샵 모든 페이지에 태그가 붙습니다. 저장 즉시(방문자 기준 최대 5분) 적용됩니다.', ss_ga4: 'Google 애널리틱스 4 측정 ID (G-로 시작)', ss_naver_wa: '네이버 애널리틱스 사이트 ID', ss_tiktok: 'TikTok 픽셀 ID', ss_meta: 'Meta(페이스북) 픽셀 ID',
+      ss_fab: '떠 있는 상담 버튼', ss_fab_p: '화면 아래 구석에 따라다니는 버튼입니다. 저장 즉시(방문자 기준 최대 5분) 적용됩니다.', ss_on: '사용', ss_off: '사용 안 함', ss_kakao: '카카오톡 채널', ss_kakao_url: '채널 주소 (예: https://pf.kakao.com/_xxxxx/chat)', ss_call: '전화 버튼', ss_tel: '전화번호 (예: 02-1234-5678)',
+      ss_side: '버튼 위치', ss_right: '오른쪽', ss_left: '왼쪽', ss_where: '표시할 곳', ss_all: '홈페이지 + 틱톡샵', ss_site: '홈페이지만', ss_mall: '틱톡샵만', ss_mobile: '모바일에서만 보이기', ss_preview: '미리보기',
+      ss_save: '저장', ss_saved: '저장했습니다. 분석 태그와 버튼은 곧 적용되고, 검색엔진 인증 태그는 15~30분 안에 반영됩니다.', ss_bad_kakao: '카카오톡 채널 주소는 https://pf.kakao.com/ 또는 https://open.kakao.com/ 으로 시작해야 합니다.', ss_bad_tel: '전화번호를 확인해 주세요.', ss_bad_field: '형식이 맞지 않는 항목이 있습니다: ',
       // sales overview
       sd_new: '새 문의', sd_review: '검토 중 문의', sd_week: '최근 7일 문의', sd_pipeline: '입점 진행 중', sd_livem: '운영 중 입점사', sd_restricted: '중지·종료', sd_expiring: '계약 만료 30일 이내', sd_views7: '최근 7일 페이지뷰',
       sd_recent: '처리할 문의', sd_bykind: '문의 유형 (전체)', sd_funnel: '입점 단계', sd_go_inq: '문의 전체 보기', sd_go_board: '입점 심사 보드', sd_none: '없습니다.',
@@ -49,6 +56,12 @@
       g_s_overview: 'Overview', g_l_overview: 'Overview', g_m_overview: 'Overview', g_conf: 'Settings', g_l_show: 'Shows', g_l_order: 'Orders & shipping', g_m_goods: 'Products', g_m_order: 'Orders & shipping', g_m_money: 'Marketing & payouts', g_site: 'Website', g_sales: 'Sales & merchants',
       t_salesdash: 'Sales overview', t_onboard: 'Onboarding', t_restrict: 'Restrictions', t_dash: 'Traffic', t_livedash: 'Live overview', t_lives: 'Schedule', t_liveapply: 'Show requests', t_liveorders: 'Show orders', t_liveship: 'Show shipping',
       t_malldash: 'TikTok Shop overview', t_products: 'Products', t_bymerchant: 'By merchant', t_shipping: 'Shipping',
+      t_siteset: 'Site settings', ss_verify: 'Search engine verification', ss_verify_p: 'In each webmaster console choose the “HTML tag” method and paste the code (a whole meta tag is fine). Saved codes are added to every page head automatically, usually within 15–30 minutes.',
+      ss_console: 'Open console', ss_live: 'Live on site', ss_pending: 'Waiting to publish', ss_empty: 'Not set', ss_bad: 'Check format', ss_ok: 'Valid',
+      ss_an: 'Analytics & ad tags', ss_an_p: 'Enter IDs only; tags are added to every homepage and TikTok Shop page within about 5 minutes.', ss_ga4: 'Google Analytics 4 measurement ID (G-…)', ss_naver_wa: 'Naver Analytics site ID', ss_tiktok: 'TikTok Pixel ID', ss_meta: 'Meta Pixel ID',
+      ss_fab: 'Floating contact buttons', ss_fab_p: 'Buttons that stay in the bottom corner. Applied within about 5 minutes.', ss_on: 'On', ss_off: 'Off', ss_kakao: 'KakaoTalk channel', ss_kakao_url: 'Channel URL (e.g. https://pf.kakao.com/_xxxxx/chat)', ss_call: 'Call button', ss_tel: 'Phone number',
+      ss_side: 'Position', ss_right: 'Right', ss_left: 'Left', ss_where: 'Show on', ss_all: 'Homepage + TikTok Shop', ss_site: 'Homepage only', ss_mall: 'TikTok Shop only', ss_mobile: 'Mobile only', ss_preview: 'Preview',
+      ss_save: 'Save', ss_saved: 'Saved. Tags and buttons apply shortly; verification tags publish within 15–30 minutes.', ss_bad_kakao: 'The KakaoTalk URL must start with https://pf.kakao.com/ or https://open.kakao.com/.', ss_bad_tel: 'Check the phone number.', ss_bad_field: 'Invalid format: ',
       sd_new: 'New inquiries', sd_review: 'In review', sd_week: 'Inquiries (7 days)', sd_pipeline: 'Onboarding', sd_livem: 'Active merchants', sd_restricted: 'Paused / ended', sd_expiring: 'Contracts ending ≤30 days', sd_views7: 'Page views (7 days)',
       sd_recent: 'Inquiries to handle', sd_bykind: 'Inquiry types (all)', sd_funnel: 'Merchant stages', sd_go_inq: 'All inquiries', sd_go_board: 'Onboarding board', sd_none: 'None.',
       ob_inbox: 'Merchant inquiries (not registered)', ob_lead_hint: 'Expansion inquiries not yet registered as merchants.', ob_make: 'Register merchant', ob_made: 'Merchant registered.', ob_prev: '◀', ob_next: '▶', ob_detail: 'Details', ob_more: ' more', ob_move_fail: 'Could not change stage: ',
@@ -71,13 +84,13 @@
     sec_sales: '営業・ホームページ', sec_live: 'ライブ配信', sec_mall: 'TikTok Shop',
     g_s_overview: '現況', g_l_overview: '現況', g_m_overview: '現況', g_conf: '設定', g_l_show: '配信', g_l_order: '注文・配送', g_m_goods: '商品', g_m_order: '注文・配送', g_m_money: 'マーケティング・精算', g_site: 'ホームページ', g_sales: '営業・出店',
     t_salesdash: '営業現況', t_onboard: '出店審査', t_restrict: '出店制限・停止', t_dash: 'アクセス統計', t_livedash: 'ライブ現況', t_lives: '配信編成', t_liveapply: '配信申込', t_liveorders: '配信注文', t_liveship: '配信注文の配送',
-    t_malldash: 'TikTok Shop現況', t_products: '商品登録・管理', t_bymerchant: '出店者別商品', t_shipping: '配送管理'
+    t_malldash: 'TikTok Shop現況', t_siteset: 'サイト設定', t_products: '商品登録・管理', t_bymerchant: '出店者別商品', t_shipping: '配送管理'
   });
   I4.zh = Object.assign({}, I4.en, {
     sec_sales: '销售·官网', sec_live: '直播', sec_mall: 'TikTok Shop',
     g_s_overview: '概况', g_l_overview: '概况', g_m_overview: '概况', g_conf: '设置', g_l_show: '直播', g_l_order: '订单·配送', g_m_goods: '商品', g_m_order: '订单·配送', g_m_money: '营销·结算', g_site: '官网', g_sales: '销售·入驻',
     t_salesdash: '销售概况', t_onboard: '入驻审核', t_restrict: '入驻限制·暂停', t_dash: '访问统计', t_livedash: '直播概况', t_lives: '直播排期', t_liveapply: '直播申请', t_liveorders: '直播订单', t_liveship: '直播订单配送',
-    t_malldash: 'TikTok Shop概况', t_products: '商品管理', t_bymerchant: '按商家商品', t_shipping: '配送管理'
+    t_malldash: 'TikTok Shop概况', t_siteset: '网站设置', t_products: '商品管理', t_bymerchant: '按商家商品', t_shipping: '配送管理'
   });
 
   /* ---------- helpers ---------- */
@@ -482,6 +495,79 @@
     } catch (e) { fail(v, e); }
   }
 
+
+  /* ---------- site settings: verification tags, analytics IDs, floating buttons (bistra_settings key 'site', public) ---------- */
+  var ENG = [['google', 'google-site-verification', 'https://search.google.com/search-console'], ['naver', 'naver-site-verification', 'https://searchadvisor.naver.com/console/board'], ['bing', 'msvalidate.01', 'https://www.bing.com/webmasters'], ['yandex', 'yandex-verification', 'https://webmaster.yandex.com/']];
+  var TOKEN = /^[A-Za-z0-9_\-=.+\/]{5,120}$/;
+  var AN = [['ga4', 'ss_ga4', /^G-[A-Z0-9]{4,15}$/, 'G-XXXXXXXXXX'], ['naver', 'ss_naver_wa', /^[A-Za-z0-9_]{5,30}$/, ''], ['tiktok', 'ss_tiktok', /^[A-Z0-9]{10,30}$/, ''], ['meta', 'ss_meta', /^\d{8,20}$/, '']];
+  function token(x) { x = String(x || '').trim(); var m = x.match(/content\s*=\s*["']([^"']+)["']/i); return (m ? m[1] : x).trim(); }
+  async function loadSiteSet() {
+    var v = $('#v-siteset'); loading(v);
+    try {
+      var r = await sb.from('bistra_settings').select('value').eq('key', 'site').maybeSingle();
+      if (r.error) throw r.error;
+      var S = (r.data && r.data.value) || {}, ve = S.verify || {}, an = S.analytics || {}, fl = S.float || {}, k = fl.kakao || {}, cl = fl.call || {}, ed = H.canEdit(), dis = ed ? '' : ' disabled';
+      var radio = function (name, opts, cur) { return '<div class="radios" role="radiogroup">' + opts.map(function (o) { return '<label class="rd"><input type="radio" name="' + name + '" value="' + o[0] + '"' + (String(cur) === String(o[0]) ? ' checked' : '') + dis + '> ' + esc(tr(o[1])) + '</label>'; }).join('') + '</div>'; };
+      v.innerHTML = '<form id="ss-form" class="ss stack">' +
+        '<div class="a-card"><h2>' + esc(tr('ss_fab')) + '</h2><p class="hint">' + esc(tr('ss_fab_p')) + '</p><div class="ss-grid">' +
+          '<div class="stack"><b>' + esc(tr('ss_kakao')) + '</b>' + radio('k_on', [['1', 'ss_on'], ['0', 'ss_off']], k.on ? 1 : 0) + '<label>' + esc(tr('ss_kakao_url')) + '<input name="k_url" type="url" maxlength="200" placeholder="https://pf.kakao.com/_xxxxx/chat" value="' + esc(k.url) + '"' + dis + '></label></div>' +
+          '<div class="stack"><b>' + esc(tr('ss_call')) + '</b>' + radio('c_on', [['1', 'ss_on'], ['0', 'ss_off']], cl.on ? 1 : 0) + '<label>' + esc(tr('ss_tel')) + '<input name="c_tel" type="tel" maxlength="20" placeholder="02-1234-5678" value="' + esc(cl.tel) + '"' + dis + '></label></div>' +
+          '<div class="stack"><b>' + esc(tr('ss_side')) + '</b>' + radio('side', [['right', 'ss_right'], ['left', 'ss_left']], fl.side || 'right') + '<b>' + esc(tr('ss_where')) + '</b>' + radio('where', [['all', 'ss_all'], ['site', 'ss_site'], ['mall', 'ss_mall']], fl.where || 'all') + '<label class="switch"><input type="checkbox" name="mobile_only"' + (fl.mobile_only ? ' checked' : '') + dis + '> ' + esc(tr('ss_mobile')) + '</label></div>' +
+          '<div class="stack"><b>' + esc(tr('ss_preview')) + '</b><div class="ss-prev" id="ss-prev"></div></div>' +
+        '</div></div>' +
+        '<div class="a-card"><h2>' + esc(tr('ss_verify')) + '</h2><p class="hint">' + tr('ss_verify_p') + '</p><div class="ss-rows">' + ENG.map(function (e) {
+          return '<div class="ss-row"><label>' + esc(e[0].charAt(0).toUpperCase() + e[0].slice(1)) + ' <span class="mono small muted">' + esc(e[1]) + '</span><input name="v_' + e[0] + '" maxlength="400" value="' + esc(ve[e[0]]) + '"' + dis + '></label><span class="ss-st" id="vs-' + e[0] + '"></span><a class="a-btn ghost sm" href="' + e[2] + '" target="_blank" rel="noopener">' + esc(tr('ss_console')) + ' ↗</a></div>';
+        }).join('') + '</div></div>' +
+        '<div class="a-card"><h2>' + esc(tr('ss_an')) + '</h2><p class="hint">' + esc(tr('ss_an_p')) + '</p><div class="ss-rows">' + AN.map(function (x) {
+          return '<div class="ss-row"><label>' + esc(tr(x[1])) + '<input name="a_' + x[0] + '" maxlength="40" placeholder="' + esc(x[3]) + '" value="' + esc(an[x[0]]) + '"' + dis + '></label><span class="ss-st" id="as-' + x[0] + '"></span></div>';
+        }).join('') + '</div></div>' +
+        (ed ? '<div class="row"><button class="a-btn" type="submit">' + esc(tr('ss_save')) + '</button><p class="msg" id="ss-msg" role="alert"></p></div>' : '<p class="hint">' + esc(tr('viewer_ro')) + '</p>') + '</form>';
+      var f = $('#ss-form');
+      var val = function (n) { var el = f.elements[n]; if (!el) return ''; if (el.length && el[0] && el[0].type === 'radio') { var c = $$('input[name="' + n + '"]:checked', f)[0]; return c ? c.value : ''; } return el.type === 'checkbox' ? el.checked : el.value; };
+      var kUrl = function () { var u = String(val('k_url')).trim(); if (/^http:\/\//i.test(u)) u = 'https://' + u.slice(7); if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u; return u; };
+      var kOk = function (u) { return /^https:\/\/(pf|open)\.kakao\.com\/[A-Za-z0-9_\-\/]+$/.test(u); };
+      var telOk = function (t) { var d = String(t).replace(/[^0-9+]/g, ''); return d.length >= 7 && d.length <= 16; };
+      function pill(el, cls, txt) { el.innerHTML = '<span class="pill ' + cls + '">' + esc(txt) + '</span>'; }
+      function preview() {
+        var h = '';
+        if (val('k_on') === '1') h += '<span class="fab-p kakao' + (kOk(kUrl()) ? '' : ' bad') + '">💬 ' + esc(tr('ss_kakao')) + '</span>';
+        if (val('c_on') === '1') h += '<span class="fab-p call' + (telOk(val('c_tel')) ? '' : ' bad') + '">📞 ' + esc(String(val('c_tel')).trim() || tr('ss_call')) + '</span>';
+        $('#ss-prev').innerHTML = '<div class="ss-phone ' + (val('side') || 'right') + '"><div class="ss-fabs">' + (h || '<span class="muted small">' + esc(tr('ss_off')) + '</span>') + '</div></div>';
+        AN.forEach(function (x) { var t = String(val('a_' + x[0])).trim(); pill($('#as-' + x[0]), !t ? 'closed' : x[2].test(t) ? 'replied' : 'new', !t ? tr('ss_empty') : x[2].test(t) ? tr('ss_ok') : tr('ss_bad')); });
+      }
+      var live = null;
+      async function verifyStatus() {
+        if (live === null) { try { var res = await fetch('../index.html', { cache: 'no-store' }); live = res.ok ? await res.text() : ''; } catch (e) { live = ''; } }
+        ENG.forEach(function (e) {
+          var t = token(val('v_' + e[0])), el = $('#vs-' + e[0]);
+          if (!t) return pill(el, 'closed', tr('ss_empty'));
+          if (!TOKEN.test(t)) return pill(el, 'new', tr('ss_bad'));
+          var on = live.indexOf('name="' + e[1] + '" content="' + t + '"') >= 0;
+          pill(el, on ? 'replied' : 'review', on ? tr('ss_live') : tr('ss_pending'));
+        });
+      }
+      f.addEventListener('input', function () { preview(); verifyStatus(); });
+      f.addEventListener('change', function () { preview(); verifyStatus(); });
+      preview(); verifyStatus();
+      f.onsubmit = async function (e) {
+        e.preventDefault(); var M = $('#ss-msg'), bad = [];
+        var nv = {}; ENG.forEach(function (x) { var t = token(val('v_' + x[0])); if (t && !TOKEN.test(t)) bad.push(x[0]); nv[x[0]] = t; });
+        var na = {}; AN.forEach(function (x) { var t = String(val('a_' + x[0])).trim(); if (t && !x[2].test(t)) bad.push(tr(x[1])); na[x[0]] = t; });
+        if (bad.length) return msg(M, tr('ss_bad_field') + bad.join(', '));
+        var ku = kUrl(), kon = val('k_on') === '1', con = val('c_on') === '1', tel = String(val('c_tel')).trim();
+        if ((kon || ku) && ku && !kOk(ku)) return msg(M, tr('ss_bad_kakao'));
+        if (kon && !ku) return msg(M, tr('ss_bad_kakao'));
+        if ((con || tel) && !telOk(tel)) return msg(M, tr('ss_bad_tel'));
+        var value = Object.assign({}, S, { verify: nv, analytics: na, float: { kakao: { on: kon, url: ku }, call: { on: con, tel: tel }, side: val('side') || 'right', where: val('where') || 'all', mobile_only: !!val('mobile_only') } });
+        var b = f.querySelector('button[type=submit]'); b.disabled = true;
+        var w = await sb.from('bistra_settings').upsert({ key: 'site', value: value, is_public: true, updated_at: new Date().toISOString() });
+        b.disabled = false;
+        if (w.error) return msg(M, tr('err') + w.error.message);
+        S = value; f.elements.k_url.value = ku; msg(M, tr('ss_saved'), true); verifyStatus();
+      };
+    } catch (e) { fail(v, e); }
+  }
+
   /* ---------- wire up ---------- */
   var prevInit = window.BA.init;
   window.BA.init = function (core) {
@@ -491,6 +577,6 @@
     var t = window.BA.tabs;
     t.salesdash = loadSalesDash; t.onboard = loadOnboard; t.restrict = loadRestrict;
     t.livedash = loadLiveDash; t.liveapply = loadLiveApply; t.liveorders = loadLiveOrders; t.liveship = loadLiveShip;
-    t.malldash = loadMallDash; t.bymerchant = loadByMerchant; t.shipping = loadShipping;
+    t.malldash = loadMallDash; t.siteset = loadSiteSet; t.bymerchant = loadByMerchant; t.shipping = loadShipping;
   };
 })();
