@@ -227,6 +227,7 @@
     $('#m-stage').onchange = render; $('#m-q').oninput = render;
     $('#m-csv').onclick = function () { csv('bistra-merchants', ['name', 'brand', 'stage', 'commission_rate', 'markets', 'categories', 'center', 'contact_name', 'phone', 'email', 'biz_no', 'contract_start', 'contract_end', 'bank', 'account', 'holder', 'memo'], MERCHANTS); };
     render();
+    if (v.dataset.open) { var mo = MERCHANTS.filter(function (m) { return m.id === v.dataset.open; })[0]; delete v.dataset.open; if (mo) open(mo); }
   }
 
   /* ---------- products ---------- */
