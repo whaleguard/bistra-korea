@@ -7,11 +7,16 @@
 <title>BISTRA KOREA · Admin</title>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="admin.css?v=2">
+<link rel="stylesheet" href="admin.css?v=3">
 </head>
 <body>
 <header class="a-hdr">
   <b class="a-logo">BISTRA KOREA <span>ADMIN</span></b>
+  <nav class="a-secs" id="secs" hidden aria-label="Admin sections">
+    <button type="button" data-sec="sales" data-home="salesdash"><span data-i="sec_sales">영업·홈페이지</span></button>
+    <button type="button" data-sec="live" data-home="livedash"><span data-i="sec_live">라이브 방송</span></button>
+    <button type="button" data-sec="mall" data-home="malldash"><span data-i="sec_mall">몰</span></button>
+  </nav>
 
   <div class="a-right">
     <select id="ui-lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select>
@@ -21,26 +26,44 @@
 </header>
 
 <div class="a-shell">
-<nav class="a-side" id="tabs" hidden aria-label="Admin">
-  <p class="a-grp" data-i="g_overview">현황</p>
-  <button data-tab="dash" data-i="t_dash">대시보드</button>
-  <button data-tab="seo" data-i="t_seo">검색 등록</button>
-  <button data-tab="pseo" data-i="t_pseo">pSEO 페이지</button>
-  <p class="a-grp" data-i="g_sales">영업·입점</p>
-  <button data-tab="inq" data-i="t_inq">문의</button>
-  <button data-tab="merchants" data-i="t_merchants">입점사</button>
-  <button data-tab="products" data-i="t_products">품목</button>
-  <p class="a-grp" data-i="g_mall">몰·정산</p>
-  <button data-tab="orders" data-i="t_orders">주문</button>
-  <button data-tab="claims" data-i="t_claims">취소·반품·교환</button>
-  <button data-tab="lives" data-i="t_lives">라이브 방송</button>
-  <button data-tab="coupons" data-i="t_coupons">쿠폰</button>
-  <button data-tab="settle" data-i="t_settle">정산</button>
-  <button data-tab="mallset" data-i="t_mallset">몰 설정</button>
-  <p class="a-grp" data-i="g_site">사이트</p>
-  <button data-tab="posts" data-i="t_posts">인사이트</button>
-  <button data-tab="ent" data-i="t_ent">상태·제휴</button>
-  <button data-tab="staff" data-i="t_staff">관리자</button>
+<nav class="a-side" id="tabs" hidden aria-label="Admin menu">
+  <p class="a-grp" data-sec="sales" data-i="g_s_overview">현황</p>
+  <button data-sec="sales" data-tab="salesdash" data-i="t_salesdash">영업 현황</button>
+  <p class="a-grp" data-sec="sales" data-i="g_sales">영업·입점</p>
+  <button data-sec="sales" data-tab="inq" data-i="t_inq">문의</button>
+  <button data-sec="sales" data-tab="onboard" data-i="t_onboard">입점 심사</button>
+  <button data-sec="sales" data-tab="merchants" data-i="t_merchants">입점사</button>
+  <button data-sec="sales" data-tab="restrict" data-i="t_restrict">입점 제한·중지</button>
+  <p class="a-grp" data-sec="sales" data-i="g_site">홈페이지</p>
+  <button data-sec="sales" data-tab="posts" data-i="t_posts">인사이트</button>
+  <button data-sec="sales" data-tab="ent" data-i="t_ent">상태·제휴</button>
+  <button data-sec="sales" data-tab="seo" data-i="t_seo">검색 등록</button>
+  <button data-sec="sales" data-tab="pseo" data-i="t_pseo">pSEO 페이지</button>
+  <button data-sec="sales" data-tab="dash" data-i="t_dash">접속 통계</button>
+  <p class="a-grp" data-sec="sales" data-i="g_conf">설정</p>
+  <button data-sec="sales" data-tab="staff" data-i="t_staff">관리자</button>
+  <p class="a-grp" data-sec="live" data-i="g_l_overview">현황</p>
+  <button data-sec="live" data-tab="livedash" data-i="t_livedash">라이브 현황</button>
+  <p class="a-grp" data-sec="live" data-i="g_l_show">방송</p>
+  <button data-sec="live" data-tab="lives" data-i="t_lives">방송 편성</button>
+  <button data-sec="live" data-tab="liveapply" data-i="t_liveapply">방송 신청</button>
+  <p class="a-grp" data-sec="live" data-i="g_l_order">주문·배송</p>
+  <button data-sec="live" data-tab="liveorders" data-i="t_liveorders">방송 주문</button>
+  <button data-sec="live" data-tab="liveship" data-i="t_liveship">방송 주문 배송</button>
+  <p class="a-grp" data-sec="mall" data-i="g_m_overview">현황</p>
+  <button data-sec="mall" data-tab="malldash" data-i="t_malldash">몰 현황</button>
+  <p class="a-grp" data-sec="mall" data-i="g_m_goods">상품</p>
+  <button data-sec="mall" data-tab="products" data-i="t_products">상품 등록·관리</button>
+  <button data-sec="mall" data-tab="bymerchant" data-i="t_bymerchant">입점사별 상품</button>
+  <p class="a-grp" data-sec="mall" data-i="g_m_order">주문·배송</p>
+  <button data-sec="mall" data-tab="orders" data-i="t_orders">주문</button>
+  <button data-sec="mall" data-tab="shipping" data-i="t_shipping">배송 관리</button>
+  <button data-sec="mall" data-tab="claims" data-i="t_claims">취소·반품·교환</button>
+  <p class="a-grp" data-sec="mall" data-i="g_m_money">마케팅·정산</p>
+  <button data-sec="mall" data-tab="coupons" data-i="t_coupons">쿠폰</button>
+  <button data-sec="mall" data-tab="settle" data-i="t_settle">정산</button>
+  <p class="a-grp" data-sec="mall" data-i="g_conf">설정</p>
+  <button data-sec="mall" data-tab="mallset" data-i="t_mallset">몰 설정</button>
   <a class="a-sitelink" href="../ko/" target="_blank" rel="noopener" data-i="open_site">사이트 열기 ↗</a>
 </nav>
 <main class="a-main">
@@ -166,11 +189,22 @@
   <section id="v-claims" class="view" hidden></section>
   <section id="v-lives" class="view" hidden></section>
   <section id="v-coupons" class="view" hidden></section>
+  <section id="v-salesdash" class="view" hidden></section>
+  <section id="v-onboard" class="view" hidden></section>
+  <section id="v-restrict" class="view" hidden></section>
+  <section id="v-livedash" class="view" hidden></section>
+  <section id="v-liveapply" class="view" hidden></section>
+  <section id="v-liveorders" class="view" hidden></section>
+  <section id="v-liveship" class="view" hidden></section>
+  <section id="v-malldash" class="view" hidden></section>
+  <section id="v-bymerchant" class="view" hidden></section>
+  <section id="v-shipping" class="view" hidden></section>
 </main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="admin2.js?v=3"></script>
-<script src="admin3.js?v=3"></script>
-<script src="admin.js?v=5"></script>
+<script src="admin2.js?v=4"></script>
+<script src="admin3.js?v=4"></script>
+<script src="admin4.js?v=1"></script>
+<script src="admin.js?v=6"></script>
 </body>
 </html>

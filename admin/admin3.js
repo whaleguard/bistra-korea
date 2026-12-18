@@ -152,6 +152,7 @@
       };
     };
     render();
+    if (v.dataset.open) { open(v.dataset.open); delete v.dataset.open; }
   }
 
   /* ---------- claims ---------- */
@@ -263,7 +264,7 @@
       LV.map(function (l) { return '<tr data-id="' + l.id + '"><td class="small">' + esc(fmt(l.starts_at)) + '</td><td><b>' + esc(l.title) + '</b>' + (l.is_sample ? ' <span class="pill">' + tr('m_sample') + '</span>' : '') + '<br><span class="small muted">' + esc(l.host) + '</span></td><td class="small">' + esc(l.platform) + '</td><td class="small">' + (l.product_ids || []).length + '</td><td><span class="pill ' + (l.status === 'live' ? 'new' : l.status === 'scheduled' ? 'review' : 'closed') + '">' + tr('lvs_' + l.status) + '</span></td></tr>'; }).join('') +
       '</tbody></table></div><form class="detail a-card stack" id="lv-form" hidden></form></div>';
     function open(l) {
-      var f = $('#lv-form'); f.hidden = false; var isNew = !l; l = l || { status: 'scheduled', platform: 'youtube', starts_at: new Date(Date.now() + 86400000).toISOString(), product_ids: [] };
+      var f = $('#lv-form'); f.hidden = false; var isNew = !l || !l.id; l = Object.assign({ status: 'scheduled', platform: 'youtube', starts_at: new Date(Date.now() + 86400000).toISOString(), product_ids: [] }, l || {});
       f.innerHTML = '<h2>' + esc(l.title || tr('lv_new')) + '</h2><div class="row2">' + F.map(function (x) { return H.fieldHtml(x, l[x.n]); }).join('') + '</div>' +
         '<fieldset class="a-sub"><legend>' + tr('lv_products') + '</legend><div class="chk-grid">' + pr.map(function (p) { return '<label class="switch" style="font-weight:600"><input type="checkbox" name="pids" value="' + p.id + '"' + ((l.product_ids || []).indexOf(p.id) >= 0 ? ' checked' : '') + '> ' + esc(p.name) + (p.status !== 'live' ? ' <span class="muted">(' + esc(p.status) + ')</span>' : '') + '</label>'; }).join('') + '</div></fieldset>' +
         (H.canEdit() ? '<div class="row"><button class="a-btn" type="submit">' + tr('save') + '</button>' + (!isNew ? '<button class="a-btn ghost danger" type="button" id="lv-del">' + tr('delete') + '</button>' : '') + '</div>' : '') + '<p class="msg" id="lv-msg"></p>';
@@ -276,6 +277,8 @@
     }
     $$('tr[data-id]', v).forEach(function (r) { r.onclick = function () { open(LV.filter(function (l) { return l.id === r.dataset.id; })[0]); }; });
     var nb = $('#lv-new'); if (nb) nb.onclick = function () { open(null); };
+    if (v.dataset.open) { var lo = LV.filter(function (x) { return x.id === v.dataset.open; })[0]; delete v.dataset.open; if (lo) open(lo); }
+    if (v.dataset.prefill && H.canEdit()) { var pf = {}; try { pf = JSON.parse(v.dataset.prefill); } catch (e) {} delete v.dataset.prefill; open(pf); }
   }
 
   /* ---------- mall settings v3 ---------- */

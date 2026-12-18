@@ -46,7 +46,7 @@
   /* ---------- auth flow ---------- */
   async function route() {
     var s = (await sb.auth.getSession()).data.session;
-    $('#tabs').hidden = true; $('#logout').hidden = !s; $('#who').textContent = s ? s.user.email : '';
+    $('#tabs').hidden = true; $('#secs').hidden = true; $('#logout').hidden = !s; $('#who').textContent = s ? s.user.email : '';
     if (!s) { show('v-login'); return; }
     STATE.email = s.user.email;
     var need = await sb.rpc('bistra_mfa_required');
@@ -59,9 +59,9 @@
     STATE.role = role.data || null;
     if (!STATE.role) { show('v-denied'); return; }
     $('#who').textContent = s.user.email + ' · ' + STATE.role;
-    $('#tabs').hidden = false;
+    $('#tabs').hidden = false; $('#secs').hidden = false;
     document.body.classList.toggle('ro', STATE.role === 'viewer');
-    openTab(location.hash.slice(1) || 'dash');
+    openTab(location.hash.slice(1) || 'salesdash');
   }
 
   var MFA = { factorId: null };
@@ -110,12 +110,18 @@
     var ext = (window.BA && window.BA.tabs) || {};
     if (!LOADERS[t] && !ext[t]) t = 'dash';
     if (!LOADERS[t] && !ext[t]) t = 'inq';
-    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === t); });
+    var sec = 'sales';
+    $$('#tabs button').forEach(function (b) { var on = b.dataset.tab === t; b.classList.toggle('on', on); if (on) sec = b.dataset.sec || sec; });
+    document.body.dataset.sec = sec;
+    $$('#secs button').forEach(function (b) { var on = b.dataset.sec === sec; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); });
+    window.scrollTo(0, 0);
+    var ob = $('#tabs button.on'); if (ob && window.innerWidth <= 900) { var sd = $('#tabs'); sd.scrollLeft = ob.offsetLeft - (sd.clientWidth - ob.offsetWidth) / 2; }
     show('v-' + t);
     history.replaceState(null, '', '#' + t);
     (LOADERS[t] || ext[t])();
   }
   $$('#tabs button').forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.tab); }); });
+  $$('#secs button').forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.home); }); });
 
   /* ---------- inquiries ---------- */
   async function loadInq() {
