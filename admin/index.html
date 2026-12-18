@@ -135,12 +135,15 @@
     <div class="grid2">
       <div class="a-card">
         <h2 data-i="staff_h">관리자 계정</h2>
-        <table class="tbl"><thead><tr><th data-i="email">이메일</th><th data-i="role">권한</th><th data-i="c_date">등록</th></tr></thead><tbody id="s-tbody"></tbody></table>
-        <form id="s-form" class="stack" style="margin-top:18px">
-          <p class="muted small" data-i="staff_help">대상자가 먼저 계정을 만들어야 합니다. owner 만 변경할 수 있습니다.</p>
-          <div class="row2"><label><span data-i="email">이메일</span><input name="email" type="email" required></label>
-          <label><span data-i="role">권한</span><select name="role"><option>manager</option><option>viewer</option><option>owner</option><option value="remove" data-i="remove">권한 삭제</option></select></label></div>
-          <button class="a-btn" type="submit" data-i="apply">적용</button>
+        <table class="tbl"><thead><tr><th data-i="email">이메일</th><th data-i="role">권한</th><th data-i="c_date">등록</th><th></th></tr></thead><tbody id="s-tbody"></tbody></table>
+        <p class="msg" id="s-rowmsg" role="alert"></p>
+        <form id="s-form" class="stack" style="margin-top:22px;border-top:1px solid #e5e7eb;padding-top:18px">
+          <h3 style="margin:0;font-size:16px" data-i="add_h">관리자 추가</h3>
+          <p class="muted small" data-i="staff_help">이메일·비밀번호를 넣으면 바로 로그인할 수 있는 관리자 계정이 만들어집니다. 이미 가입한 이메일이면 권한만 줍니다. owner 만 할 수 있습니다.</p>
+          <div class="row2"><label><span data-i="email">이메일</span><input name="email" type="email" required autocomplete="off"></label>
+          <label><span data-i="password">비밀번호</span><input name="password" type="text" minlength="8" placeholder="8자 이상" autocomplete="new-password"></label></div>
+          <div class="row2"><label><span data-i="role">권한</span><select name="role"><option value="manager">manager · 관리</option><option value="viewer">viewer · 보기만</option><option value="owner">owner · 대표</option></select></label>
+          <div style="display:flex;align-items:flex-end"><button class="a-btn" type="submit" data-i="add_btn" style="width:100%">추가</button></div></div>
           <p class="msg" id="s-msg" role="alert"></p>
         </form>
       </div>
@@ -168,6 +171,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="admin2.js?v=3"></script>
 <script src="admin3.js?v=3"></script>
-<script src="admin.js?v=4"></script>
+<script src="admin.js?v=5"></script>
 </body>
 </html>
