@@ -1,0 +1,8 @@
+project_id = "eqsswegpkkyiargzggug"
+
+# Both functions are called without a Supabase login (Toss webhook, KSNET popup), so they check authority themselves.
+[functions.bistra-pay]
+verify_jwt = false
+
+[functions.bistra-ksnet]
+verify_jwt = false
