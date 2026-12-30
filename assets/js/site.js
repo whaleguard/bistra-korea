@@ -301,9 +301,9 @@
     var name = form.elements.name.value.trim();
     if (!name) { fail($('[data-f=name]', form), MSG.required); ok = false; }
     var email = form.elements.email.value.trim(), phone = form.elements.phone.value.trim();
-    if (!email && !phone) { fail($('[data-f=email]', form), MSG.contact_hint); fail($('[data-f=phone]', form), MSG.contact_hint); ok = false; }
+    if (!phone) { fail($('[data-f=phone]', form), MSG.required); ok = false; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fail($('[data-f=email]', form), MSG.bad_email); ok = false; }
-    if (phone && !/^[+0-9()\-\s]{7,20}$/.test(phone)) { fail($('[data-f=phone]', form), MSG.required); ok = false; }
+    if (phone && !/^[+0-9()\-\s]{7,20}$/.test(phone)) { fail($('[data-f=phone]', form), MSG.bad_phone || MSG.required); ok = false; }
     var g = activeGroup();
     $$('[required]', g).forEach(function (inp) { if (!String(inp.value).trim()) { fail(inp.closest('.fld'), MSG.required); ok = false; } });
     $$('[data-req="1"]', g).forEach(function (f) { if (!f.querySelector('input:checked')) { fail(f, MSG.required); ok = false; } });
