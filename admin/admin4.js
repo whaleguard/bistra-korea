@@ -26,7 +26,7 @@
       ss_side: '버튼 위치', ss_right: '오른쪽', ss_left: '왼쪽', ss_where: '표시할 곳', ss_all: '홈페이지 + 틱톡샵', ss_site: '홈페이지만', ss_mall: '틱톡샵만', ss_mobile: '모바일에서만 보이기', ss_preview: '미리보기',
       ss_save: '저장', ss_saved: '저장했습니다. 분석 태그와 버튼은 곧 적용되고, 검색엔진 인증 태그는 15~30분 안에 반영됩니다.', ss_bad_kakao: '카카오톡 채널 주소는 https://pf.kakao.com/ 또는 https://open.kakao.com/ 으로 시작해야 합니다.', ss_bad_tel: '전화번호를 확인해 주세요.', ss_bad_field: '형식이 맞지 않는 항목이 있습니다: ',
       // sales overview
-      sd_new: '새 문의', sd_review: '검토 중 문의', sd_week: '최근 7일 문의', sd_pipeline: '입점 진행 중', sd_livem: '운영 중 입점사', sd_restricted: '중지·종료', sd_expiring: '계약 만료 30일 이내', sd_views7: '최근 7일 페이지뷰',
+      sd_new: '새 문의', sd_review: '답장 대기 문의', sd_week: '최근 7일 문의', sd_pipeline: '입점 진행 중', sd_livem: '운영 중 입점사', sd_restricted: '중지·종료', sd_expiring: '계약 만료 30일 이내', sd_views7: '최근 7일 페이지뷰',
       sd_recent: '처리할 문의', sd_bykind: '문의 유형 (전체)', sd_funnel: '입점 단계', sd_go_inq: '문의 전체 보기', sd_go_board: '입점 심사 보드', sd_none: '없습니다.',
       // onboarding
       ob_inbox: '입점 문의 (미등록)', ob_lead_hint: '입점·해외진출 문의 중 아직 입점사로 등록되지 않은 건입니다.', ob_make: '입점사로 등록', ob_made: '입점사로 등록했습니다.', ob_prev: '◀', ob_next: '▶', ob_detail: '상세', ob_more: '건 더 있음', ob_move_fail: '단계를 바꾸지 못했습니다: ',
@@ -62,7 +62,7 @@
       ss_fab: 'Floating contact buttons', ss_fab_p: 'Buttons that stay in the bottom corner. Applied within about 5 minutes.', ss_on: 'On', ss_off: 'Off', ss_kakao: 'KakaoTalk channel', ss_kakao_url: 'Channel URL (e.g. https://pf.kakao.com/_xxxxx/chat)', ss_call: 'Call button', ss_tel: 'Phone number',
       ss_side: 'Position', ss_right: 'Right', ss_left: 'Left', ss_where: 'Show on', ss_all: 'Homepage + TikTok Shop', ss_site: 'Homepage only', ss_mall: 'TikTok Shop only', ss_mobile: 'Mobile only', ss_preview: 'Preview',
       ss_save: 'Save', ss_saved: 'Saved. Tags and buttons apply shortly; verification tags publish within 15–30 minutes.', ss_bad_kakao: 'The KakaoTalk URL must start with https://pf.kakao.com/ or https://open.kakao.com/.', ss_bad_tel: 'Check the phone number.', ss_bad_field: 'Invalid format: ',
-      sd_new: 'New inquiries', sd_review: 'In review', sd_week: 'Inquiries (7 days)', sd_pipeline: 'Onboarding', sd_livem: 'Active merchants', sd_restricted: 'Paused / ended', sd_expiring: 'Contracts ending ≤30 days', sd_views7: 'Page views (7 days)',
+      sd_new: 'New inquiries', sd_review: 'Awaiting reply', sd_week: 'Inquiries (7 days)', sd_pipeline: 'Onboarding', sd_livem: 'Active merchants', sd_restricted: 'Paused / ended', sd_expiring: 'Contracts ending ≤30 days', sd_views7: 'Page views (7 days)',
       sd_recent: 'Inquiries to handle', sd_bykind: 'Inquiry types (all)', sd_funnel: 'Merchant stages', sd_go_inq: 'All inquiries', sd_go_board: 'Onboarding board', sd_none: 'None.',
       ob_inbox: 'Merchant inquiries (not registered)', ob_lead_hint: 'Expansion inquiries not yet registered as merchants.', ob_make: 'Register merchant', ob_made: 'Merchant registered.', ob_prev: '◀', ob_next: '▶', ob_detail: 'Details', ob_more: ' more', ob_move_fail: 'Could not change stage: ',
       rs_lead: 'Manage merchants whose sales must stop. “Pause sales” sets the merchant to paused and pauses all of its live products, removing them from the mall.',
@@ -180,14 +180,14 @@
         kpi(tr('sd_livem'), num(st.live || 0), 'merchants') + kpi(tr('sd_restricted'), num((st.paused || 0) + (st.ended || 0)), 'restrict') +
         kpi(tr('sd_expiring'), num(exp.length), 'restrict', exp.length > 0) + (stats ? kpi(tr('sd_views7'), num((stats.totals || {}).views), 'dash') : '') + '</div>' +
         '<div class="cols2">' +
-        card(tr('sd_recent'), todo.length ? '<table class="mini-tbl click">' + todo.map(function (x) { return '<tr data-ref="' + esc(x.ref) + '"><td><span class="pill ' + x.status + '">' + x.status + '</span> <b>' + esc(x.name) + '</b> <span class="muted small">' + esc(x.company) + '</span><br><span class="small muted">' + esc(kindName(x.kind)) + ' · ' + esc(fmt(x.created_at)) + '</span></td><td class="mono small">' + esc(x.ref) + '</td></tr>'; }).join('') + '</table>' : none(), '<button class="a-btn ghost sm" data-go="inq">' + esc(tr('sd_go_inq')) + '</button>') +
+        card(tr('sd_recent'), todo.length ? '<table class="mini-tbl click">' + todo.map(function (x) { return '<tr data-ref="' + esc(x.ref) + '"><td><span class="pill ' + x.status + '">' + esc(C.stLabel(x.status)) + '</span> <b>' + esc(x.name) + '</b> <span class="muted small">' + esc(x.company) + '</span><br><span class="small muted">' + esc(kindName(x.kind)) + ' · ' + esc(fmt(x.created_at)) + '</span></td><td class="mono small">' + esc(x.ref) + '</td></tr>'; }).join('') + '</table>' : none(), '<button class="a-btn ghost sm" data-go="inq">' + esc(tr('sd_go_inq')) + '</button>') +
         card(tr('sd_funnel'), '<div class="hbars">' + STAGES.map(function (s) { var n = st[s] || 0; return '<div class="hbar"><span>' + esc(stageName(s)) + '</span><i style="width:' + (n / maxS * 100) + '%"></i><b class="num">' + num(n) + '</b></div>'; }).join('') + '</div>', '<button class="a-btn ghost sm" data-go="onboard">' + esc(tr('sd_go_board')) + '</button>') +
         '</div><div class="cols2" style="margin-top:16px">' +
         card(tr('sd_bykind'), Object.keys(byKind).length ? '<table class="mini-tbl">' + Object.keys(byKind).sort(function (a, b) { return byKind[b] - byKind[a]; }).map(function (k) { return '<tr><td>' + esc(kindName(k)) + '</td><td>' + num(byKind[k]) + '</td></tr>'; }).join('') + '</table>' : none()) +
         card(tr('sd_expiring'), exp.length ? '<table class="mini-tbl click">' + exp.map(function (m) { var d = Math.round((new Date(m.contract_end).getTime() - now) / DAY); return '<tr data-mid="' + m.id + '"><td><b>' + esc(m.name) + '</b> <span class="muted small">' + esc(m.brand) + '</span></td><td' + (d < 0 ? ' class="bad"' : '') + '>' + esc(m.contract_end) + ' · ' + (d < 0 ? -d + tr('rs_over') : d + tr('rs_days')) + '</td></tr>'; }).join('') + '</table>' : none()) +
         '</div>';
       bindGo(v);
-      $$('tr[data-ref]', v).forEach(function (r) { r.onclick = function () { C.openTab('inq'); var s = $('#q-status'); if (s) s.value = ''; $('#q-text').value = r.dataset.ref; $('#q-text').dispatchEvent(new Event('input')); }; });
+      $$('tr[data-ref]', v).forEach(function (r) { r.onclick = function () { C.openTab('inq/' + r.dataset.ref); }; });
       $$('tr[data-mid]', v).forEach(function (r) { r.onclick = function () { openMerchant(r.dataset.mid); }; });
     } catch (e) { fail(v, e); }
   }
@@ -310,22 +310,22 @@
     try {
       var rows = await q(sb.from('bistra_inquiries').select('*').in('kind', LIVE_KINDS).order('created_at', { ascending: false }).limit(1000));
       var cnt = {}; rows.forEach(function (x) { cnt[x.status] = (cnt[x.status] || 0) + 1; });
-      v.innerHTML = '<p class="hint lead">' + esc(tr('la_lead')) + '</p><div class="toolbar"><select id="la-s"><option value="">' + esc(tr('all_status')) + '</option>' + ['new', 'review', 'replied', 'closed'].map(function (s) { return '<option value="' + s + '">' + s + ' (' + (cnt[s] || 0) + ')</option>'; }).join('') + '</select>' +
+      v.innerHTML = '<p class="hint lead">' + esc(tr('la_lead')) + '</p><div class="toolbar"><select id="la-s"><option value="">' + esc(tr('all_status')) + '</option>' + ['new', 'review', 'replied', 'closed'].map(function (s) { return '<option value="' + s + '">' + esc(C.stLabel(s)) + ' (' + (cnt[s] || 0) + ')</option>'; }).join('') + '</select>' +
         '<select id="la-k"><option value="">' + esc(tr('la_kinds')) + ': ' + esc(tr('la_all')) + '</option>' + LIVE_KINDS.map(function (k) { return '<option value="' + k + '">' + esc(kindName(k)) + '</option>'; }).join('') + '</select><input id="la-q" placeholder="' + esc(tr('search')) + '"><button class="a-btn ghost" id="la-reload">' + esc(tr('reload')) + '</button></div>' +
         '<div class="split"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(tr('c_date')) + '</th><th>' + esc(tr('c_kind')) + '</th><th>' + esc(tr('c_name')) + '</th><th>' + esc(tr('c_status')) + '</th><th>' + esc(tr('c_assignee')) + '</th></tr></thead><tbody id="la-body"></tbody></table><p class="muted pad" id="la-empty" hidden>' + esc(tr('empty')) + '</p></div><aside class="detail a-card" id="la-detail" hidden></aside></div>';
       function render() {
         var s = $('#la-s').value, k = $('#la-k').value, t = $('#la-q').value.toLowerCase();
         var list = rows.filter(function (x) { return (!s || x.status === s) && (!k || x.kind === k) && (!t || [x.name, x.company, x.email, x.phone, x.ref].join(' ').toLowerCase().indexOf(t) >= 0); });
         $('#la-empty').hidden = list.length > 0;
-        $('#la-body').innerHTML = list.map(function (x) { return '<tr data-id="' + x.id + '"><td class="small">' + esc(fmt(x.created_at)) + '</td><td class="small">' + esc(kindName(x.kind)) + '</td><td><b>' + esc(x.name) + '</b><br><span class="muted small">' + esc(x.company) + '</span></td><td><span class="pill ' + x.status + '">' + x.status + '</span></td><td class="small">' + esc(x.assignee) + '</td></tr>'; }).join('');
+        $('#la-body').innerHTML = list.map(function (x) { return '<tr data-id="' + x.id + '"><td class="small">' + esc(fmt(x.created_at)) + '</td><td class="small">' + esc(kindName(x.kind)) + '</td><td><b>' + esc(x.name) + '</b><br><span class="muted small">' + esc(x.company) + '</span></td><td><span class="pill ' + x.status + '">' + esc(C.stLabel(x.status)) + '</span></td><td class="small">' + esc(x.assignee) + '</td></tr>'; }).join('');
       }
       function open(id) {
         var x = rows.filter(function (r) { return r.id === id; })[0]; if (!x) return;
         var d = $('#la-detail'), ed = H.canEdit(); d.hidden = false;
         var fields = Object.keys(x.fields || {}).map(function (k) { var val = x.fields[k]; return '<dt>' + esc(k) + '</dt><dd>' + esc(Array.isArray(val) ? val.join(', ') : val) + '</dd>'; }).join('');
-        d.innerHTML = '<h2>' + esc(x.name) + ' <span class="pill ' + x.status + '">' + x.status + '</span></h2><p class="mono small muted">' + esc(x.ref) + ' · ' + esc(fmt(x.created_at)) + '</p>' +
+        d.innerHTML = '<h2>' + esc(x.name) + ' <span class="pill ' + x.status + '" id="la-pill">' + esc(C.stLabel(x.status)) + '</span></h2><p class="mono small muted">' + esc(x.ref) + ' · ' + esc(fmt(x.created_at)) + '</p>' +
           '<dl><dt>' + esc(tr('c_kind')) + '</dt><dd>' + esc(kindName(x.kind)) + '</dd><dt>' + esc(tr('contact')) + '</dt><dd>' + esc(x.email) + (x.email && x.phone ? '<br>' : '') + esc(x.phone) + '</dd><dt>company</dt><dd>' + esc(x.company) + '</dd><dt>' + esc(tr('country')) + '</dt><dd>' + esc(x.country) + '</dd>' + fields + '</dl>' +
-          '<pre>' + esc(x.message) + '</pre><form class="stack" id="la-form" style="margin-top:14px"><div class="row2"><label>' + esc(tr('c_status')) + '<select name="status"' + (ed ? '' : ' disabled') + '>' + ['new', 'review', 'replied', 'closed'].map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label><label>' + esc(tr('assignee')) + '<input name="assignee" maxlength="80" value="' + esc(x.assignee) + '"' + (ed ? '' : ' disabled') + '></label></div>' +
+          '<pre>' + esc(x.message) + '</pre><form class="stack" id="la-form" style="margin-top:14px"><div class="row2"><label>' + esc(tr('c_status')) + '<select name="status"' + (ed ? '' : ' disabled') + '>' + C.statusOpts(x.status) + '</select></label><label>' + esc(tr('assignee')) + '<input name="assignee" maxlength="80" value="' + esc(x.assignee) + '"' + (ed ? '' : ' disabled') + '></label></div>' +
           '<label>' + esc(tr('memo')) + '<textarea name="memo" rows="3" maxlength="4000"' + (ed ? '' : ' disabled') + '>' + esc(x.memo) + '</textarea></label>' + (ed ? '<div class="row"><button class="a-btn" type="submit">' + esc(tr('save')) + '</button><button class="a-btn ghost" type="button" id="la-live">' + esc(tr('la_to_live')) + '</button></div>' : '') + '<p class="msg" id="la-msg"></p></form>';
         var f = $('#la-form');
         f.onsubmit = async function (e) {
@@ -334,6 +334,12 @@
           if (w.error) return msg($('#la-msg'), tr('err') + w.error.message);
           rows = rows.map(function (z) { return z.id === id ? w.data : z; }); render(); open(id); msg($('#la-msg'), tr('saved'), true);
         };
+        C.markRead(x).then(function (seen) {
+          if (!seen) return;
+          rows = rows.map(function (z) { return z.id === id && z.status === 'new' ? seen : z; });
+          if ($('#la-body')) render();
+          if (f.isConnected) { var p = $('#la-pill'); p.className = 'pill review'; p.textContent = C.stLabel('review'); if (f.status.value === 'new') f.status.value = 'review'; }
+        });
         var lb = $('#la-live'); if (lb) lb.onclick = function () {
           $('#v-lives').dataset.prefill = JSON.stringify({ title: (x.company || x.name) + ' 라이브', host: x.name, summary: '[' + x.ref + '] ' + String(x.message || '').slice(0, 300), status: 'scheduled' });
           C.openTab('lives');
