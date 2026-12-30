@@ -103,7 +103,7 @@
   <!-- inquiries -->
   <section id="v-inq" class="view" hidden>
     <div class="toolbar">
-      <select id="q-status"><option value="" data-i="all_status">전체 상태</option><option value="new">new</option><option value="review">review</option><option value="replied">replied</option><option value="closed">closed</option></select>
+      <select id="q-status"><option value="" data-i="all_status">전체 상태</option><option value="new" data-i="is_new">새 문의</option><option value="review" data-i="is_review">답장 대기</option><option value="replied" data-i="is_replied">답장 완료</option><option value="closed" data-i="is_closed">종료</option></select>
       <select id="q-kind"><option value="" data-i="all_kind">전체 유형</option></select>
       <select id="q-lang"><option value="" data-i="all_lang">전체 언어</option><option>ko</option><option>en</option><option>ja</option><option>zh</option></select>
       <input id="q-country" data-ip="country" placeholder="국가">
@@ -206,7 +206,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="admin2.js?v=6"></script>
 <script src="admin3.js?v=5"></script>
-<script src="admin4.js?v=3"></script>
-<script src="admin.js?v=6"></script>
+<script src="admin4.js?v=4"></script>
+<script src="admin.js?v=7"></script>
 </body>
 </html>

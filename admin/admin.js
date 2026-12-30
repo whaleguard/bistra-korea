@@ -10,13 +10,13 @@
 
   /* ---------- i18n ---------- */
   var I = {
-    ko: { t_inq: '문의', t_posts: '인사이트', t_ent: '상태·제휴', t_staff: '관리자', logout: '로그아웃', login_h: '관리자 로그인', login_p: '이메일·비밀번호로 로그인합니다. (OTP 2단계 인증을 켠 경우 OTP 앱 코드도 필요합니다.)', email: '이메일', password: '비밀번호', login: '로그인', signup: '계정 만들기', mfa_h: '2단계 인증', mfa_enroll_p: 'Google Authenticator 등 OTP 앱으로 QR을 스캔한 뒤 6자리 코드를 입력하세요.', mfa_verify_p: 'OTP 앱의 6자리 코드를 입력하세요.', verify: '확인', denied_h: '접근 권한 없음', denied_p: '이 계정은 관리자로 등록되어 있지 않습니다. 대표 관리자에게 권한을 요청하세요.', all_status: '전체 상태', all_kind: '전체 유형', all_lang: '전체 언어', country: '국가', search: '이름·이메일·회사·접수번호', reload: '새로고침', csv: 'CSV 내보내기', c_date: '접수', c_ref: '접수번호', c_kind: '유형', c_name: '이름·회사', c_lang: '언어', c_status: '상태', c_assignee: '담당', c_title: '제목', c_updated: '수정', empty: '문의가 없습니다.', new_post: '새 글', category: '분류', summary: '요약', cover: '대표 이미지 URL', body: '본문 (빈 줄로 문단 구분)', post_rule: '실적·수치·로고는 근거와 공개 동의가 확인된 경우에만 게시하세요.', save: '저장', delete: '삭제', new_ent: '새 항목', ent_rule: '공식 파트너·인증은 계약서·승인 근거 확인 후 published 로 바꾸세요.', staff_h: '관리자 계정', role: '권한', staff_help: '이메일·비밀번호를 넣으면 바로 로그인할 수 있는 관리자 계정이 만들어집니다. 이미 가입한 이메일이면 권한만 줍니다. owner 만 할 수 있습니다.', add_h: '관리자 추가', add_btn: '추가', remove: '권한 삭제', apply: '적용', purge_h: '보관기간 경과 문의 삭제', purge_p: '개인정보 처리방침의 보관기간이 지난 문의와 첨부 기록을 삭제합니다. (owner, 최소 30일)', days_older: '일 지난 문의', ent_help: 'facility 키: seongsu / select / japan — data 예: {"status":{"ko":"운영 중","en":"Open","ja":"営業中","zh":"运营中"}} · 소개영상: kind=partner, key=youtube, data {"ko":"유튜브 주소","ja":"유튜브 주소"}',
+    ko: { is_new: '새 문의', is_review: '답장 대기', is_replied: '답장 완료', is_closed: '종료', to_list: '목록으로', mark_replied: '답장 완료로 표시', inq_gone: '이 문의를 찾을 수 없습니다. 삭제되었을 수 있습니다.', t_inq: '문의', t_posts: '인사이트', t_ent: '상태·제휴', t_staff: '관리자', logout: '로그아웃', login_h: '관리자 로그인', login_p: '이메일·비밀번호로 로그인합니다. (OTP 2단계 인증을 켠 경우 OTP 앱 코드도 필요합니다.)', email: '이메일', password: '비밀번호', login: '로그인', signup: '계정 만들기', mfa_h: '2단계 인증', mfa_enroll_p: 'Google Authenticator 등 OTP 앱으로 QR을 스캔한 뒤 6자리 코드를 입력하세요.', mfa_verify_p: 'OTP 앱의 6자리 코드를 입력하세요.', verify: '확인', denied_h: '접근 권한 없음', denied_p: '이 계정은 관리자로 등록되어 있지 않습니다. 대표 관리자에게 권한을 요청하세요.', all_status: '전체 상태', all_kind: '전체 유형', all_lang: '전체 언어', country: '국가', search: '이름·이메일·회사·접수번호', reload: '새로고침', csv: 'CSV 내보내기', c_date: '접수', c_ref: '접수번호', c_kind: '유형', c_name: '이름·회사', c_lang: '언어', c_status: '상태', c_assignee: '담당', c_title: '제목', c_updated: '수정', empty: '문의가 없습니다.', new_post: '새 글', category: '분류', summary: '요약', cover: '대표 이미지 URL', body: '본문 (빈 줄로 문단 구분)', post_rule: '실적·수치·로고는 근거와 공개 동의가 확인된 경우에만 게시하세요.', save: '저장', delete: '삭제', new_ent: '새 항목', ent_rule: '공식 파트너·인증은 계약서·승인 근거 확인 후 published 로 바꾸세요.', staff_h: '관리자 계정', role: '권한', staff_help: '이메일·비밀번호를 넣으면 바로 로그인할 수 있는 관리자 계정이 만들어집니다. 이미 가입한 이메일이면 권한만 줍니다. owner 만 할 수 있습니다.', add_h: '관리자 추가', add_btn: '추가', remove: '권한 삭제', apply: '적용', purge_h: '보관기간 경과 문의 삭제', purge_p: '개인정보 처리방침의 보관기간이 지난 문의와 첨부 기록을 삭제합니다. (owner, 최소 30일)', days_older: '일 지난 문의', ent_help: 'facility 키: seongsu / select / japan — data 예: {"status":{"ko":"운영 중","en":"Open","ja":"営業中","zh":"运营中"}} · 소개영상: kind=partner, key=youtube, data {"ko":"유튜브 주소","ja":"유튜브 주소"}',
       saved: '저장했습니다.', err: '처리하지 못했습니다: ', confirm_del: '삭제할까요? 되돌릴 수 없습니다.', signup_ok: '가입 요청 완료. 확인 메일이 오면 인증 후 로그인하세요. (메일 인증이 꺼져 있으면 바로 로그인)', bad_code: '코드가 올바르지 않습니다.', owner_now: '첫 관리자(owner)로 등록되었습니다.', files: '첨부', fields: '추가 항목', message: '내용', contact: '연락처', memo: '메모', assignee: '담당자', history: '변경 이력', open: '열기', source: '유입', bad_json: 'data JSON 형식이 올바르지 않습니다.', purged: '건 삭제', viewer_ro: '보기 전용 권한입니다.' },
-    en: { t_inq: 'Inquiries', t_posts: 'Insights', t_ent: 'Status & partners', t_staff: 'Staff', logout: 'Sign out', login_h: 'Admin sign-in', login_p: 'Sign in with email and password (plus an authenticator code if 2FA is turned on).', email: 'Email', password: 'Password', login: 'Sign in', signup: 'Create account', mfa_h: 'Two-step verification', mfa_enroll_p: 'Scan the QR code with an authenticator app, then enter the 6-digit code.', mfa_verify_p: 'Enter the 6-digit code from your authenticator app.', verify: 'Verify', denied_h: 'No access', denied_p: 'This account is not registered as staff. Ask the owner for access.', all_status: 'All statuses', all_kind: 'All types', all_lang: 'All languages', country: 'Country', search: 'Name, email, company, ref', reload: 'Reload', csv: 'Export CSV', c_date: 'Received', c_ref: 'Ref', c_kind: 'Type', c_name: 'Name / company', c_lang: 'Lang', c_status: 'Status', c_assignee: 'Owner', c_title: 'Title', c_updated: 'Updated', empty: 'No inquiries.', new_post: 'New post', category: 'Category', summary: 'Summary', cover: 'Cover image URL', body: 'Body (blank line = new paragraph)', post_rule: 'Publish results, figures or logos only with evidence and consent.', save: 'Save', delete: 'Delete', new_ent: 'New item', ent_rule: 'Set official partners/credentials to published only after contracts or approvals are confirmed.', staff_h: 'Staff accounts', role: 'Role', staff_help: 'Enter an email and password to create a staff account that can sign in right away. Existing accounts just get access. Owners only.', add_h: 'Add admin', add_btn: 'Add', remove: 'Remove access', apply: 'Apply', purge_h: 'Delete expired inquiries', purge_p: 'Deletes inquiries past the retention period in the privacy policy (owner, min. 30 days).', days_older: 'days or older', ent_help: 'facility keys: seongsu / select / japan — e.g. {"status":{"ko":"운영 중","en":"Open","ja":"営業中","zh":"运营中"}}',
+    en: { is_new: 'New', is_review: 'Awaiting reply', is_replied: 'Replied', is_closed: 'Closed', to_list: 'Back to list', mark_replied: 'Mark as replied', inq_gone: 'Inquiry not found. It may have been deleted.', t_inq: 'Inquiries', t_posts: 'Insights', t_ent: 'Status & partners', t_staff: 'Staff', logout: 'Sign out', login_h: 'Admin sign-in', login_p: 'Sign in with email and password (plus an authenticator code if 2FA is turned on).', email: 'Email', password: 'Password', login: 'Sign in', signup: 'Create account', mfa_h: 'Two-step verification', mfa_enroll_p: 'Scan the QR code with an authenticator app, then enter the 6-digit code.', mfa_verify_p: 'Enter the 6-digit code from your authenticator app.', verify: 'Verify', denied_h: 'No access', denied_p: 'This account is not registered as staff. Ask the owner for access.', all_status: 'All statuses', all_kind: 'All types', all_lang: 'All languages', country: 'Country', search: 'Name, email, company, ref', reload: 'Reload', csv: 'Export CSV', c_date: 'Received', c_ref: 'Ref', c_kind: 'Type', c_name: 'Name / company', c_lang: 'Lang', c_status: 'Status', c_assignee: 'Owner', c_title: 'Title', c_updated: 'Updated', empty: 'No inquiries.', new_post: 'New post', category: 'Category', summary: 'Summary', cover: 'Cover image URL', body: 'Body (blank line = new paragraph)', post_rule: 'Publish results, figures or logos only with evidence and consent.', save: 'Save', delete: 'Delete', new_ent: 'New item', ent_rule: 'Set official partners/credentials to published only after contracts or approvals are confirmed.', staff_h: 'Staff accounts', role: 'Role', staff_help: 'Enter an email and password to create a staff account that can sign in right away. Existing accounts just get access. Owners only.', add_h: 'Add admin', add_btn: 'Add', remove: 'Remove access', apply: 'Apply', purge_h: 'Delete expired inquiries', purge_p: 'Deletes inquiries past the retention period in the privacy policy (owner, min. 30 days).', days_older: 'days or older', ent_help: 'facility keys: seongsu / select / japan — e.g. {"status":{"ko":"운영 중","en":"Open","ja":"営業中","zh":"运营中"}}',
       saved: 'Saved.', err: 'Failed: ', confirm_del: 'Delete? This cannot be undone.', signup_ok: 'Account requested. Confirm via email if asked, then sign in.', bad_code: 'Invalid code.', owner_now: 'You are now the first owner.', files: 'Attachments', fields: 'Details', message: 'Message', contact: 'Contact', memo: 'Memo', assignee: 'Assignee', history: 'History', open: 'Open', source: 'Source', bad_json: 'Invalid data JSON.', purged: ' deleted', viewer_ro: 'Read-only role.' },
-    ja: { t_inq: 'お問い合わせ', t_posts: 'インサイト', t_ent: 'ステータス・提携', t_staff: '管理者', logout: 'ログアウト', login_h: '管理者ログイン', login_p: 'メール・パスワードでログインします（2段階認証がオンの場合は認証アプリのコードも必要）。', email: 'メール', password: 'パスワード', login: 'ログイン', signup: 'アカウント作成', mfa_h: '2段階認証', mfa_enroll_p: '認証アプリでQRを読み取り、6桁のコードを入力してください。', mfa_verify_p: '認証アプリの6桁コードを入力してください。', verify: '確認', denied_h: 'アクセス権がありません', denied_p: 'このアカウントは管理者として登録されていません。', all_status: '全ステータス', all_kind: '全種別', all_lang: '全言語', country: '国', search: '氏名・メール・会社・受付番号', reload: '再読み込み', csv: 'CSV出力', c_date: '受付', c_ref: '受付番号', c_kind: '種別', c_name: '氏名・会社', c_lang: '言語', c_status: 'ステータス', c_assignee: '担当', c_title: 'タイトル', c_updated: '更新', empty: 'お問い合わせはありません。', new_post: '新規記事', category: '分類', summary: '要約', cover: 'カバー画像URL', body: '本文（空行で段落）', post_rule: '実績・数値・ロゴは根拠と公開同意がある場合のみ掲載してください。', save: '保存', delete: '削除', new_ent: '新規項目', ent_rule: '公式パートナー・認定は契約・承認確認後に published にしてください。', staff_h: '管理者アカウント', role: '権限', staff_help: '対象者が先にアカウントを作成する必要があります。owner のみ変更可。', remove: '権限削除', apply: '適用', purge_h: '保存期間超過の削除', purge_p: 'プライバシーポリシーの保存期間を過ぎたお問い合わせを削除します（owner、最低30日）。', days_older: '日以上前', ent_help: 'facility: seongsu / select / japan',
+    ja: { is_new: '新規', is_review: '返信待ち', is_replied: '返信済み', is_closed: '終了', to_list: '一覧へ', mark_replied: '返信済みにする', inq_gone: 'お問い合わせが見つかりません。削除された可能性があります。', t_inq: 'お問い合わせ', t_posts: 'インサイト', t_ent: 'ステータス・提携', t_staff: '管理者', logout: 'ログアウト', login_h: '管理者ログイン', login_p: 'メール・パスワードでログインします（2段階認証がオンの場合は認証アプリのコードも必要）。', email: 'メール', password: 'パスワード', login: 'ログイン', signup: 'アカウント作成', mfa_h: '2段階認証', mfa_enroll_p: '認証アプリでQRを読み取り、6桁のコードを入力してください。', mfa_verify_p: '認証アプリの6桁コードを入力してください。', verify: '確認', denied_h: 'アクセス権がありません', denied_p: 'このアカウントは管理者として登録されていません。', all_status: '全ステータス', all_kind: '全種別', all_lang: '全言語', country: '国', search: '氏名・メール・会社・受付番号', reload: '再読み込み', csv: 'CSV出力', c_date: '受付', c_ref: '受付番号', c_kind: '種別', c_name: '氏名・会社', c_lang: '言語', c_status: 'ステータス', c_assignee: '担当', c_title: 'タイトル', c_updated: '更新', empty: 'お問い合わせはありません。', new_post: '新規記事', category: '分類', summary: '要約', cover: 'カバー画像URL', body: '本文（空行で段落）', post_rule: '実績・数値・ロゴは根拠と公開同意がある場合のみ掲載してください。', save: '保存', delete: '削除', new_ent: '新規項目', ent_rule: '公式パートナー・認定は契約・承認確認後に published にしてください。', staff_h: '管理者アカウント', role: '権限', staff_help: '対象者が先にアカウントを作成する必要があります。owner のみ変更可。', remove: '権限削除', apply: '適用', purge_h: '保存期間超過の削除', purge_p: 'プライバシーポリシーの保存期間を過ぎたお問い合わせを削除します（owner、最低30日）。', days_older: '日以上前', ent_help: 'facility: seongsu / select / japan',
       saved: '保存しました。', err: '失敗しました: ', confirm_del: '削除しますか？元に戻せません。', signup_ok: '登録しました。確認メールが届いた場合は認証後にログインしてください。', bad_code: 'コードが正しくありません。', owner_now: '最初の owner として登録されました。', files: '添付', fields: '詳細項目', message: '内容', contact: '連絡先', memo: 'メモ', assignee: '担当者', history: '変更履歴', open: '開く', source: '流入', bad_json: 'JSON形式が正しくありません。', purged: '件削除', viewer_ro: '閲覧専用です。' },
-    zh: { t_inq: '咨询', t_posts: '洞察', t_ent: '状态·合作', t_staff: '管理员', logout: '退出', login_h: '管理员登录', login_p: '使用邮箱和密码登录（开启两步验证时还需验证器应用代码）。', email: '邮箱', password: '密码', login: '登录', signup: '创建账号', mfa_h: '两步验证', mfa_enroll_p: '用验证器应用扫描二维码，然后输入 6 位验证码。', mfa_verify_p: '请输入验证器应用中的 6 位验证码。', verify: '确认', denied_h: '无访问权限', denied_p: '该账号未登记为管理员，请联系负责人。', all_status: '全部状态', all_kind: '全部类型', all_lang: '全部语言', country: '国家', search: '姓名·邮箱·公司·受理号', reload: '刷新', csv: '导出 CSV', c_date: '受理', c_ref: '受理号', c_kind: '类型', c_name: '姓名·公司', c_lang: '语言', c_status: '状态', c_assignee: '负责人', c_title: '标题', c_updated: '更新', empty: '暂无咨询。', new_post: '新文章', category: '分类', summary: '摘要', cover: '封面图片 URL', body: '正文（空行分段）', post_rule: '业绩、数据、标志须有依据并获公开同意后方可发布。', save: '保存', delete: '删除', new_ent: '新项目', ent_rule: '官方合作与认证须确认合同或批准后再设为 published。', staff_h: '管理员账号', role: '权限', staff_help: '对方需先创建账号，仅 owner 可修改。', remove: '移除权限', apply: '应用', purge_h: '删除超期咨询', purge_p: '删除超过隐私政策保存期限的咨询（owner，至少 30 天）。', days_older: '天以前', ent_help: 'facility: seongsu / select / japan',
+    zh: { is_new: '新咨询', is_review: '待回复', is_replied: '已回复', is_closed: '已结束', to_list: '返回列表', mark_replied: '标记为已回复', inq_gone: '找不到该咨询，可能已被删除。', t_inq: '咨询', t_posts: '洞察', t_ent: '状态·合作', t_staff: '管理员', logout: '退出', login_h: '管理员登录', login_p: '使用邮箱和密码登录（开启两步验证时还需验证器应用代码）。', email: '邮箱', password: '密码', login: '登录', signup: '创建账号', mfa_h: '两步验证', mfa_enroll_p: '用验证器应用扫描二维码，然后输入 6 位验证码。', mfa_verify_p: '请输入验证器应用中的 6 位验证码。', verify: '确认', denied_h: '无访问权限', denied_p: '该账号未登记为管理员，请联系负责人。', all_status: '全部状态', all_kind: '全部类型', all_lang: '全部语言', country: '国家', search: '姓名·邮箱·公司·受理号', reload: '刷新', csv: '导出 CSV', c_date: '受理', c_ref: '受理号', c_kind: '类型', c_name: '姓名·公司', c_lang: '语言', c_status: '状态', c_assignee: '负责人', c_title: '标题', c_updated: '更新', empty: '暂无咨询。', new_post: '新文章', category: '分类', summary: '摘要', cover: '封面图片 URL', body: '正文（空行分段）', post_rule: '业绩、数据、标志须有依据并获公开同意后方可发布。', save: '保存', delete: '删除', new_ent: '新项目', ent_rule: '官方合作与认证须确认合同或批准后再设为 published。', staff_h: '管理员账号', role: '权限', staff_help: '对方需先创建账号，仅 owner 可修改。', remove: '移除权限', apply: '应用', purge_h: '删除超期咨询', purge_p: '删除超过隐私政策保存期限的咨询（owner，至少 30 天）。', days_older: '天以前', ent_help: 'facility: seongsu / select / japan',
       saved: '已保存。', err: '失败：', confirm_del: '确定删除？无法恢复。', signup_ok: '已提交注册。如收到确认邮件，请验证后登录。', bad_code: '验证码不正确。', owner_now: '已登记为首位 owner。', files: '附件', fields: '详细项目', message: '内容', contact: '联系方式', memo: '备注', assignee: '负责人', history: '变更记录', open: '打开', source: '来源', bad_json: 'JSON 格式不正确。', purged: ' 条已删除', viewer_ro: '只读权限。' }
   };
   var KIND = { brand: { ko: '입점·해외진출', en: 'Expansion', ja: '出店・海外進出', zh: '入驻·出海' }, ads: { ko: '광고대행', en: 'Advertising', ja: '広告運用', zh: '广告' }, center: { ko: '센터 방문', en: 'Center visit', ja: 'センター見学', zh: '参观中心' }, creator: { ko: '크리에이터', en: 'Creator', ja: 'クリエイター', zh: '达人' }, partner: { ko: '파트너', en: 'Partner', ja: 'パートナー', zh: '合作' }, logistics: { ko: '물류', en: 'Logistics', ja: '物流', zh: '物流' }, general: { ko: '일반', en: 'General', ja: '一般', zh: '一般' } };
@@ -61,7 +61,7 @@
     $('#who').textContent = s.user.email + ' · ' + STATE.role;
     $('#tabs').hidden = false; $('#secs').hidden = false;
     document.body.classList.toggle('ro', STATE.role === 'viewer');
-    openTab(location.hash.slice(1) || 'salesdash');
+    openTab(location.hash.slice(1) || 'salesdash', true);
   }
 
   var MFA = { factorId: null };
@@ -106,7 +106,10 @@
 
   /* ---------- tabs ---------- */
   var LOADERS = { inq: function () { loadInq(); }, posts: function () { loadPosts(); }, ent: function () { loadEnt(); }, staff: function () { loadStaff(); } };
-  function openTab(t) {
+  // '#tab' or '#inq/<ref>'. Every move adds a browser-history entry, so Back returns to the previous admin screen.
+  function openTab(to, replace) {
+    var cut = String(to).indexOf('/'), t = cut < 0 ? String(to) : to.slice(0, cut), sub = cut < 0 ? '' : to.slice(cut + 1);
+    try { sub = decodeURIComponent(sub); } catch (e) { sub = ''; }
     var ext = (window.BA && window.BA.tabs) || {};
     if (!LOADERS[t] && !ext[t]) t = 'dash';
     if (!LOADERS[t] && !ext[t]) t = 'inq';
@@ -117,20 +120,41 @@
     window.scrollTo(0, 0);
     var ob = $('#tabs button.on'); if (ob && window.innerWidth <= 900) { var sd = $('#tabs'); sd.scrollLeft = ob.offsetLeft - (sd.clientWidth - ob.offsetWidth) / 2; }
     show('v-' + t);
-    history.replaceState(null, '', '#' + t);
-    (LOADERS[t] || ext[t])();
+    var hash = '#' + t + (t === 'inq' && sub ? '/' + encodeURIComponent(sub) : '');
+    history[replace || location.hash === hash ? 'replaceState' : 'pushState'](null, '', hash);
+    if (t === 'inq') { closeInq(); loadInq(sub); } else (LOADERS[t] || ext[t])();
   }
+  window.addEventListener('popstate', function () { if (STATE.role) openTab(location.hash.slice(1) || 'salesdash', true); });
   $$('#tabs button').forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.tab); }); });
   $$('#secs button').forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.home); }); });
 
   /* ---------- inquiries ---------- */
-  async function loadInq() {
+  function stLabel(s) { return tr('is_' + s); }
+  function statusOpts(cur) { return ['new', 'review', 'replied', 'closed'].map(function (s) { return '<option value="' + s + '"' + (s === cur ? ' selected' : '') + '>' + esc(stLabel(s)) + '</option>'; }).join(''); }
+  // Reading a new inquiry moves it to "awaiting reply" only; it stays on the to-do list until someone marks it replied or closed.
+  async function markRead(x) {
+    if (x.status !== 'new' || !STATE.role || STATE.role === 'viewer') return null;
+    var r = await sb.from('bistra_inquiries').update({ status: 'review' }).eq('id', x.id).eq('status', 'new').select().maybeSingle();
+    return r.error ? null : r.data;
+  }
+  function closeInq() { STATE.sel = null; $('#inq-detail').hidden = true; $('#inq-detail').innerHTML = ''; }
+  async function loadInq(ref) {
     var q = sb.from('bistra_inquiries').select('*').order('created_at', { ascending: false }).limit(1000);
     var st = $('#q-status').value, kd = $('#q-kind').value, lg = $('#q-lang').value;
     if (st) q = q.eq('status', st); if (kd) q = q.eq('kind', kd); if (lg) q = q.eq('lang', lg);
     var r = await q;
     if (r.error) { alert(tr('err') + r.error.message); return; }
     STATE.rows = r.data; renderInq();
+    if (!ref || location.hash !== '#inq/' + encodeURIComponent(ref)) return;
+    var x = STATE.rows.filter(function (z) { return z.ref === ref; })[0];
+    if (!x) {
+      var one = await sb.from('bistra_inquiries').select('*').eq('ref', ref).maybeSingle();
+      if (location.hash !== '#inq/' + encodeURIComponent(ref)) return;
+      if (one.error) { alert(tr('err') + one.error.message); return; }
+      x = one.data;
+    }
+    if (x) { openInq(x); return; }
+    var d = $('#inq-detail'); d.hidden = false; d.innerHTML = '<p class="muted">' + esc(tr('inq_gone')) + '</p>';
   }
   function filtered() {
     var c = $('#q-country').value.trim().toLowerCase(), t = $('#q-text').value.trim().toLowerCase();
@@ -145,32 +169,32 @@
     $('#inq-empty').hidden = rows.length > 0;
     $('#inq-tbl tbody').innerHTML = rows.map(function (x) {
       return '<tr data-id="' + x.id + '"' + (STATE.sel === x.id ? ' class="sel"' : '') + '><td>' + esc(fmt(x.created_at)) + '</td><td class="mono small">' + esc(x.ref) + '</td><td>' + esc((KIND[x.kind] || {})[L] || x.kind) +
-        '</td><td><b>' + esc(x.name) + '</b><br><span class="muted small">' + esc(x.company) + '</span></td><td>' + esc(x.lang) + '</td><td><span class="pill ' + x.status + '">' + x.status + '</span></td><td>' + esc(x.assignee) + '</td></tr>';
+        '</td><td><b>' + esc(x.name) + '</b><br><span class="muted small">' + esc(x.company) + '</span></td><td>' + esc(x.lang) + '</td><td><span class="pill ' + x.status + '">' + esc(stLabel(x.status)) + '</span></td><td>' + esc(x.assignee) + '</td></tr>';
     }).join('');
   }
-  ['q-status', 'q-kind', 'q-lang'].forEach(function (id) { $('#' + id).addEventListener('change', loadInq); });
+  ['q-status', 'q-kind', 'q-lang'].forEach(function (id) { $('#' + id).addEventListener('change', function () { loadInq(); }); });
   ['q-country', 'q-text'].forEach(function (id) { $('#' + id).addEventListener('input', renderInq); });
-  $('#q-reload').addEventListener('click', loadInq);
-  $('#inq-tbl tbody').addEventListener('click', function (e) { var tr_ = e.target.closest('tr'); if (tr_) openInq(tr_.dataset.id); });
+  $('#q-reload').addEventListener('click', function () { loadInq(); });
+  $('#inq-tbl tbody').addEventListener('click', function (e) { var tr_ = e.target.closest('tr'); if (!tr_) return; var x = (STATE.rows || []).filter(function (r) { return r.id === tr_.dataset.id; })[0]; if (x) openTab('inq/' + x.ref); });
 
-  async function openInq(id) {
-    var x = (STATE.rows || []).filter(function (r) { return r.id === id; })[0]; if (!x) return;
+  async function openInq(x) {
+    var id = x.id;
     STATE.sel = id; renderInq();
     var d = $('#inq-detail'); d.hidden = false;
     var fields = Object.keys(x.fields || {}).map(function (k) { var v = x.fields[k]; return '<dt>' + esc(k) + '</dt><dd>' + esc(Array.isArray(v) ? v.join(', ') : v) + '</dd>'; }).join('');
     var files = (x.files || []).map(function (f, i) { return '<li><a href="#" data-file="' + esc(f.path) + '">' + esc(f.name) + '</a> <span class="muted small">' + Math.round((f.size || 0) / 1024) + 'KB</span></li>'; }).join('');
     var ro = STATE.role === 'viewer';
-    d.innerHTML = '<h2>' + esc(x.name) + ' <span class="pill ' + x.status + '">' + x.status + '</span></h2><p class="mono small muted">' + esc(x.ref) + ' · ' + esc(fmt(x.created_at)) + '</p>' +
+    d.innerHTML = '<div class="row" style="margin-bottom:12px"><button class="a-btn ghost sm" type="button" id="inq-back">← ' + esc(tr('to_list')) + '</button></div><h2>' + esc(x.name) + ' <span class="pill ' + x.status + '" id="inq-pill">' + esc(stLabel(x.status)) + '</span></h2><p class="mono small muted">' + esc(x.ref) + ' · ' + esc(fmt(x.created_at)) + '</p>' +
       '<dl><dt>' + tr('c_kind') + '</dt><dd>' + esc((KIND[x.kind] || {})[L] || x.kind) + '</dd><dt>' + tr('contact') + '</dt><dd>' + esc(x.email) + (x.email && x.phone ? '<br>' : '') + esc(x.phone) + '</dd>' +
       '<dt>company</dt><dd>' + esc(x.company) + '</dd><dt>' + tr('country') + '</dt><dd>' + esc(x.country) + '</dd><dt>' + tr('c_lang') + '</dt><dd>' + esc(x.lang) + '</dd>' + fields +
       '<dt>' + tr('source') + '</dt><dd class="small">' + esc(x.source) + '</dd></dl>' +
       '<h3 class="small muted">' + tr('message') + '</h3><pre>' + esc(x.message) + '</pre>' +
       (files ? '<h3 class="small muted" style="margin-top:14px">' + tr('files') + '</h3><ul>' + files + '</ul>' : '') +
       '<form class="stack" id="inq-form" style="margin-top:16px">' +
-      '<div class="row2"><label>' + tr('c_status') + '<select name="status"' + (ro ? ' disabled' : '') + '>' + ['new', 'review', 'replied', 'closed'].map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label>' +
+      '<div class="row2"><label>' + tr('c_status') + '<select name="status"' + (ro ? ' disabled' : '') + '>' + statusOpts(x.status) + '</select></label>' +
       '<label>' + tr('assignee') + '<input name="assignee" maxlength="80" value="' + esc(x.assignee) + '"' + (ro ? ' disabled' : '') + '></label></div>' +
       '<label>' + tr('memo') + '<textarea name="memo" rows="4" maxlength="4000"' + (ro ? ' disabled' : '') + '>' + esc(x.memo) + '</textarea></label>' +
-      (ro ? '<p class="hint">' + tr('viewer_ro') + '</p>' : '<div class="row"><button class="a-btn" type="submit">' + tr('save') + '</button>' + (STATE.role === 'owner' ? '<button class="a-btn ghost danger" type="button" id="inq-del">' + tr('delete') + '</button>' : '') + '</div>') +
+      (ro ? '<p class="hint">' + tr('viewer_ro') + '</p>' : '<div class="row"><button class="a-btn" type="submit">' + tr('save') + '</button>' + (x.status === 'new' || x.status === 'review' ? '<button class="a-btn ghost" type="button" id="inq-done">' + esc(tr('mark_replied')) + '</button>' : '') + (STATE.role === 'owner' ? '<button class="a-btn ghost danger" type="button" id="inq-del">' + tr('delete') + '</button>' : '') + '</div>') +
       '<p class="msg" id="inq-msg" role="alert"></p></form><div class="log" id="inq-log"></div>';
     $$('[data-file]', d).forEach(function (a) {
       a.addEventListener('click', async function (e) {
@@ -180,14 +204,18 @@
         window.open(r.data.signedUrl, '_blank', 'noopener');
       });
     });
+    if (window.innerWidth <= 900) d.scrollIntoView({ block: 'start' });
+    $('#inq-back').addEventListener('click', function () { openTab('inq'); });
     var f = $('#inq-form');
+    var done = $('#inq-done');
+    if (done) done.addEventListener('click', function () { f.status.value = 'replied'; f.requestSubmit(); });
     f.addEventListener('submit', async function (e) {
       e.preventDefault();
       var patch = { status: f.status.value, assignee: f.assignee.value.trim(), memo: f.memo.value };
       var r = await sb.from('bistra_inquiries').update(patch).eq('id', id).select().single();
       if (r.error) { msg($('#inq-msg'), tr('err') + r.error.message); return; }
       STATE.rows = STATE.rows.map(function (z) { return z.id === id ? r.data : z; });
-      renderInq(); openInq(id); setTimeout(function () { var m = $('#inq-msg'); if (m) msg(m, tr('saved'), true); }, 50);
+      openInq(r.data); setTimeout(function () { var m = $('#inq-msg'); if (m) msg(m, tr('saved'), true); }, 50);
     });
     var del = $('#inq-del');
     if (del) del.addEventListener('click', async function () {
@@ -196,9 +224,16 @@
       if (paths.length) await sb.storage.from('bistra-uploads').remove(paths);
       var r = await sb.from('bistra_inquiries').delete().eq('id', id);
       if (r.error) { msg($('#inq-msg'), tr('err') + r.error.message); return; }
-      d.hidden = true; STATE.sel = null; loadInq();
+      openTab('inq', true);
     });
+    var seen = await markRead(x);
+    if (seen) {
+      STATE.rows = STATE.rows.map(function (z) { return z.id === id && z.status === 'new' ? seen : z; });
+      renderInq();
+      if (f.isConnected) { var p = $('#inq-pill'); p.className = 'pill review'; p.textContent = stLabel('review'); if (f.status.value === 'new') f.status.value = 'review'; }
+    }
     var lg = await sb.from('bistra_inquiry_log').select('*').eq('inquiry_id', id).order('created_at', { ascending: false }).limit(50);
+    if (STATE.sel !== id || !$('#inq-log')) return;
     $('#inq-log').innerHTML = '<b>' + tr('history') + '</b>' + (lg.data || []).map(function (l) { return '<div>' + esc(fmt(l.created_at)) + ' · ' + esc(l.actor) + ' · ' + esc(l.action) + ' ' + esc(JSON.stringify(l.detail)) + '</div>'; }).join('');
   }
 
@@ -330,7 +365,7 @@
   });
 
   window.BA = window.BA || {};
-  window.BA.core = { sb: sb, tr: tr, esc: esc, $: $, $$: $$, fmt: fmt, msg: msg, state: function () { return STATE; }, lang: function () { return L; }, openTab: openTab, I: I };
+  window.BA.core = { sb: sb, tr: tr, esc: esc, $: $, $$: $$, fmt: fmt, msg: msg, state: function () { return STATE; }, lang: function () { return L; }, openTab: openTab, stLabel: stLabel, statusOpts: statusOpts, markRead: markRead, I: I };
   if (window.BA.init) window.BA.init(window.BA.core);
   applyLang();
   sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT') route(); });
