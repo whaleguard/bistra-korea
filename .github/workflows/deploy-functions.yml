@@ -1,0 +1,37 @@
+# Installs the payment functions (supabase/functions/*) on Supabase when their code changes on main.
+# If the new version does not answer correctly, the version that was live before is put back.
+# Needs the repository secret SUPABASE_ACCESS_TOKEN (Supabase access token with Edge Functions: read and write).
+name: 결제 기능 설치
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/**']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check = 점검만 / deploy = 설치 / overwrite = Supabase에서 직접 고친 내용을 덮어쓰고 설치'
+        type: choice
+        options: [check, deploy, overwrite]
+        default: check
+permissions:
+  contents: read
+concurrency:
+  group: deploy-functions
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the Supabase CLI
+        run: npm install --prefix "$RUNNER_TEMP/cli" --no-save supabase@3.7.0
+      - name: Install, check, and put back if broken
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          MODE: ${{ inputs.mode || 'deploy' }}
+        run: python3 .github/scripts/deploy_functions.py "$MODE" "$RUNNER_TEMP/cli/node_modules/.bin/supabase"
